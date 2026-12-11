@@ -30,7 +30,7 @@
       <text x="34" y="156" class="body">Phronesis is a Python framework for designing,</text><text x="34" y="175" class="body">composing, and operating AI agent systems -…</text>
       <rect x="34" y="190" width="250" height="22" rx="11" fill="#4a3025"/>
       <text x="45" y="205" class="accent">Python · agent · agent-framework</text>
-      <text x="34" y="230" class="accent">★ 3   ·   pushed 2026-09-27</text>
+      <text x="34" y="230" class="accent">★ 3   ·   pushed 2026-12-10</text>
     </g>
     <g>
       <rect x="460" y="70" width="422" height="174" rx="13" class="card"/>
@@ -63,7 +63,7 @@
       <text x="476" y="344" class="body">Platform-agnostic UI DSL: define components and</text><text x="476" y="363" class="body">design systems once, compile to 10 targets, and…</text>
       <rect x="476" y="378" width="92" height="22" rx="11" fill="#4a3025"/>
       <text x="487" y="393" class="accent">TypeScript</text>
-      <text x="476" y="418" class="accent">★ 1   ·   pushed 2026-09-27</text>
+      <text x="476" y="418" class="accent">★ 1   ·   pushed 2026-12-10</text>
     </g>
 
   </g>
