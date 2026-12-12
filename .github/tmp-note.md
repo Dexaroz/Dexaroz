@@ -1,1 +1,0 @@
-Nota temporal de mantenimiento.
