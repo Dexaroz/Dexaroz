@@ -13,13 +13,14 @@ from pathlib import Path
 import yaml
 
 from update_projects import fetch, render as render_projects
+from contributions import fetch as fetch_contributions, render as render_contributions
 
 
 ROOT = Path(__file__).resolve().parents[1]
 ASSETS = ROOT / "assets"
 TEMPLATES = ROOT / "templates"
-KINDS = ("header", "link-website", "link-linkedin", "terminal", "skills", "projects")
-FADE_DELAY = {"header": 0, "link-website": .15, "link-linkedin": .25, "terminal": .4, "skills": .65, "projects": .9}
+KINDS = ("header", "link-website", "link-linkedin", "terminal", "skills", "projects", "contributions")
+FADE_DELAY = {"header": 0, "link-website": .15, "link-linkedin": .25, "terminal": .4, "skills": .65, "projects": .9, "contributions": 1.1}
 
 
 def escaped(value):
@@ -134,6 +135,7 @@ def build(config, avatar):
         "skills": template("skills", NAME=name, SKILLS_DESCRIPTION="Skill Icons for " + ", ".join(t["name"] for group in groups.values() for t in group) + ".", SKILLS_CONTENT=skill_icons(groups)),
     }
     panels["projects"] = render_projects(fetch(handle, projects["count"], os.environ["GITHUB_TOKEN"]), handle)
+    panels["contributions"] = render_contributions(fetch_contributions(handle, os.environ["GITHUB_TOKEN"]), handle)
     return {kind: fade(svg, FADE_DELAY[kind]) for kind, svg in panels.items()}
 
 
@@ -159,6 +161,8 @@ def main():
 ![Technology icons grouped by languages, frontend, and backend APIs]({paths["skills"]})
 
 [![Pinned projects, generated from the public GitHub profile]({paths["projects"]})](https://github.com/{handle})
+
+[![Contribution activity over the last twelve months]({paths["contributions"]})](https://github.com/{handle}?tab=overview)
 '''
     (ROOT / "README.md").write_text(readme, encoding="utf-8")
     for kind in KINDS:

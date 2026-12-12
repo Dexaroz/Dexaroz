@@ -25,12 +25,16 @@ def demo():
     config["profile"]["role"] = "Engineer & Researcher"
     config["links"]["website"] = "https://example.com/new"
     config["technologies"]["languages"][0]["name"] = "Kotlin"
-    with patch.dict("os.environ", {"GITHUB_TOKEN": "test"}), patch("render_profile.fetch", return_value=[repo]):
+    calendar = {"totalContributions": 3, "weeks": [{"contributionDays": [
+        {"date": "2026-09-24", "weekday": 4, "contributionCount": 3, "contributionLevel": "FIRST_QUARTILE"}
+    ]}]}
+    with patch.dict("os.environ", {"GITHUB_TOKEN": "test"}), patch("render_profile.fetch", return_value=[repo]), patch("render_profile.fetch_contributions", return_value=calendar):
         panels = build(config, avatar)
     assert "Another Person" in panels["header"] and "Engineer &amp; Researcher" in panels["header"]
     assert "example.com/new" in panels["link-website"]
     assert "Kotlin" in panels["terminal"] and "Another Person" in panels["terminal"]
     assert "Dexaroz pinned projects" in panels["projects"]
+    assert "3 contributions" in panels["contributions"]
     for panel in panels.values():
         ET.fromstring(panel)
         assert 'class="panel-fade"' in panel and "prefers-reduced-motion" in panel

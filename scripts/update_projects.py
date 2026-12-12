@@ -91,9 +91,13 @@ def render(repos, handle="Dexaroz"):
 
 
 def fetch(handle, count, token):
+    return fetch_user(QUERY, {"login": handle, "count": count}, token)["pinnedItems"]["nodes"]
+
+
+def fetch_user(query, variables, token):
     request = urllib.request.Request(
         "https://api.github.com/graphql",
-        data=json.dumps({"query": QUERY, "variables": {"login": handle, "count": count}}).encode(),
+        data=json.dumps({"query": query, "variables": variables}).encode(),
         headers={"Authorization": f"Bearer {token}", "Content-Type": "application/json", "User-Agent": "dexaroz-profile"},
     )
     with urllib.request.urlopen(request, timeout=20) as response:
@@ -102,5 +106,5 @@ def fetch(handle, count, token):
         raise RuntimeError(result["errors"])
     user = result.get("data", {}).get("user")
     if not user:
-        raise ValueError(f"GitHub user not found: {handle}")
-    return user["pinnedItems"]["nodes"]
+        raise ValueError(f"GitHub user not found: {variables['login']}")
+    return user
