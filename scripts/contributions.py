@@ -74,19 +74,16 @@ def render(calendar, handle):
     .muted {{ font-size: 11px; fill: #b59a87; }}
     .active-day {{ stroke: #ffc08a; stroke-width: .8; stroke-opacity: .12; animation: ember 5s ease-in-out infinite; }}
     .calendar-scan {{ opacity: 0; animation: scan 10s ease-in-out infinite; }}
-    .terminal-cursor {{ animation: cursor 1.4s steps(1, end) infinite; }}
     @keyframes ember {{ 0%, 100% {{ stroke-opacity: .12; }} 50% {{ stroke-opacity: .65; }} }}
     @keyframes scan {{ 0% {{ transform: translateX(0); opacity: 0; }} 8% {{ opacity: 1; }} 65% {{ transform: translateX(920px); opacity: 1; }} 70%, 100% {{ transform: translateX(920px); opacity: 0; }} }}
-    @keyframes cursor {{ 0%, 45% {{ opacity: .8; }} 46%, 100% {{ opacity: 0; }} }}
     @media (prefers-reduced-motion: reduce) {{
-      .active-day, .calendar-scan, .terminal-cursor {{ animation: none; }}
+      .active-day, .calendar-scan {{ animation: none; }}
       .calendar-scan {{ display: none; }}
     }}
   </style>
   <rect x=".5" y=".5" width="899" height="339" rx="18" fill="#1b1816" stroke="#715545"/>
   <text x="22" y="31" class="label" style="font-size:13px">ACTIVITY.LOG</text>
   <text x="160" y="31" class="meta" style="font-size:12px">~/contributions.sh --last-year</text>
-  <path class="terminal-cursor" d="M375 33h7" stroke="#ff9b6f" stroke-width="2" aria-hidden="true"/>
   <text x="878" y="31" text-anchor="end" class="meta">@{safe(handle)}</text>
   <path d="M20 48H880 M20 284H880" stroke="#674d3f"/>
   <text x="28" y="88" style="font-family:Segoe UI, Arial, sans-serif" font-size="25" font-weight="700" fill="#fff8f2">A year of building.</text>
