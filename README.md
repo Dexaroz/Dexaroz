@@ -8,4 +8,4 @@
 
 ![Technology icons grouped by languages, frontend, and backend APIs](assets/skills-56e001fdcbb7.svg)
 
-[![Pinned projects, generated from the public GitHub profile](assets/projects-f44045386fef.svg)](https://github.com/Dexaroz)
+[![Pinned projects, generated from the public GitHub profile](assets/projects-dcb003138e96.svg)](https://github.com/Dexaroz)

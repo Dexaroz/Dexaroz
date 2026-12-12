@@ -52,7 +52,7 @@
       <text x="34" y="344" class="body">Ambient smart-mirror dashboard: clock, agenda,</text><text x="34" y="363" class="body">habits, money, food and training over a…</text>
       <rect x="34" y="378" width="58" height="22" rx="11" fill="#4a3025"/>
       <text x="45" y="393" class="accent">Java</text>
-      <text x="34" y="418" class="accent">★ 1   ·   pushed 2026-09-27</text>
+      <text x="34" y="418" class="accent">★ 1   ·   pushed 2026-12-12</text>
     </g>
     <g>
       <rect x="460" y="258" width="422" height="174" rx="13" class="card"/>
@@ -63,7 +63,7 @@
       <text x="476" y="344" class="body">Platform-agnostic UI DSL: define components and</text><text x="476" y="363" class="body">design systems once, compile to 10 targets, and…</text>
       <rect x="476" y="378" width="92" height="22" rx="11" fill="#4a3025"/>
       <text x="487" y="393" class="accent">TypeScript</text>
-      <text x="476" y="418" class="accent">★ 1   ·   pushed 2026-12-10</text>
+      <text x="476" y="418" class="accent">★ 1   ·   pushed 2026-12-12</text>
     </g>
 
   </g>
