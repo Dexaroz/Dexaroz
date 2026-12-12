@@ -10,4 +10,4 @@
 
 [![Pinned projects, generated from the public GitHub profile](assets/projects-dcb003138e96.svg)](https://github.com/Dexaroz)
 
-[![Contribution activity over the last twelve months](assets/contributions-a99faabf1e55.svg)](https://github.com/Dexaroz?tab=overview)
+[![Contribution activity over the last twelve months](assets/contributions-d56d8be9cdfc.svg)](https://github.com/Dexaroz?tab=overview)
