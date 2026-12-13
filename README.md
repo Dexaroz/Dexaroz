@@ -10,6 +10,8 @@
 
 [![Pinned projects, generated from the public GitHub profile](assets/projects-dcb003138e96.svg)](https://github.com/Dexaroz)
 
-[![Contribution activity over the last twelve months](assets/contributions-5f166089efbf.svg)](https://github.com/Dexaroz?tab=overview)
+[![Contribution activity over the last twelve months](assets/contributions-c27f36ad599f.svg)](https://github.com/Dexaroz?tab=overview)
 
-[![Open source contribution to OpenResearch](assets/open-source-8a808ab24707.svg)](https://github.com/alphaXiv/OpenResearch)
+![Open source contributions to OpenResearch and OpenCode](assets/open-source-2358ead304f1.svg)
+
+[OpenResearch](https://github.com/alphaXiv/OpenResearch) · [OpenCode](https://github.com/anomalyco/opencode)

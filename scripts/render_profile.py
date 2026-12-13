@@ -165,7 +165,9 @@ def main():
 
 [![Contribution activity over the last twelve months]({paths["contributions"]})](https://github.com/{handle}?tab=overview)
 
-[![Open source contribution to OpenResearch]({paths["open-source"]})](https://github.com/alphaXiv/OpenResearch)
+![Open source contributions to OpenResearch and OpenCode]({paths["open-source"]})
+
+[OpenResearch](https://github.com/alphaXiv/OpenResearch) · [OpenCode](https://github.com/anomalyco/opencode)
 '''
     (ROOT / "README.md").write_text(readme, encoding="utf-8")
     for kind in KINDS:
