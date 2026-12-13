@@ -10,6 +10,6 @@
 
 [![Pinned projects, generated from the public GitHub profile](assets/projects-dcb003138e96.svg)](https://github.com/Dexaroz)
 
-[![Contribution activity over the last twelve months](assets/contributions-ba7a73dbb65c.svg)](https://github.com/Dexaroz?tab=overview)
+[![Contribution activity over the last twelve months](assets/contributions-5f166089efbf.svg)](https://github.com/Dexaroz?tab=overview)
 
 [![Open source contribution to OpenResearch](assets/open-source-8a808ab24707.svg)](https://github.com/alphaXiv/OpenResearch)
