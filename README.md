@@ -12,4 +12,4 @@
 
 [![Contribution activity over the last twelve months](assets/contributions-47a9dd161b5a.svg)](https://github.com/Dexaroz?tab=overview)
 
-![Open source contributions to OpenResearch and OpenCode](assets/open-source-2358ead304f1.svg)
+![Open source projects: OpenResearch, OpenCode and Excalidraw](assets/open-source-8f54f311a91f.svg)
