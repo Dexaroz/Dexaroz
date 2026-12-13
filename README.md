@@ -13,5 +13,3 @@
 [![Contribution activity over the last twelve months](assets/contributions-610d7f675363.svg)](https://github.com/Dexaroz?tab=overview)
 
 ![Open source contributions to OpenResearch and OpenCode](assets/open-source-2358ead304f1.svg)
-
-[OpenResearch](https://github.com/alphaXiv/OpenResearch) · [OpenCode](https://github.com/anomalyco/opencode)
