@@ -19,8 +19,8 @@ from contributions import fetch as fetch_contributions, render as render_contrib
 ROOT = Path(__file__).resolve().parents[1]
 ASSETS = ROOT / "assets"
 TEMPLATES = ROOT / "templates"
-KINDS = ("header", "link-website", "link-linkedin", "terminal", "skills", "projects", "contributions")
-FADE_DELAY = {"header": 0, "link-website": .15, "link-linkedin": .25, "terminal": .4, "skills": .65, "projects": .9, "contributions": 1.1}
+KINDS = ("header", "link-website", "link-linkedin", "terminal", "skills", "projects", "contributions", "open-source")
+FADE_DELAY = {"header": 0, "link-website": .15, "link-linkedin": .25, "terminal": .4, "skills": .65, "projects": .9, "contributions": 1.1, "open-source": 1.3}
 
 
 def escaped(value):
@@ -136,6 +136,7 @@ def build(config, avatar):
     }
     panels["projects"] = render_projects(fetch(handle, projects["count"], os.environ["GITHUB_TOKEN"]), handle)
     panels["contributions"] = render_contributions(fetch_contributions(handle, os.environ["GITHUB_TOKEN"]), handle)
+    panels["open-source"] = template("open-source")
     return {kind: fade(svg, FADE_DELAY[kind]) for kind, svg in panels.items()}
 
 
@@ -163,6 +164,8 @@ def main():
 [![Pinned projects, generated from the public GitHub profile]({paths["projects"]})](https://github.com/{handle})
 
 [![Contribution activity over the last twelve months]({paths["contributions"]})](https://github.com/{handle}?tab=overview)
+
+[![Open source contribution to OpenResearch]({paths["open-source"]})](https://github.com/alphaXiv/OpenResearch)
 '''
     (ROOT / "README.md").write_text(readme, encoding="utf-8")
     for kind in KINDS:

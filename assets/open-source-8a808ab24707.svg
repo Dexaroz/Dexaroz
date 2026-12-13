@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="258" viewBox="0 0 900 258" role="img" aria-labelledby="title desc"><title id="title">Open source contributions · OpenResearch</title><desc id="desc">Profile section preview featuring the OpenResearch logo and repository</desc><style>text{font-family:Consolas,monospace}.label{fill:#ff9b6f;font-size:12px}.muted{fill:#cfb7a7;font-size:12px}</style>
+  <style>
+    @keyframes panel-fade { from { opacity: 0; } to { opacity: 1; } }
+    .panel-fade { animation: panel-fade .65s ease-out 1.3s both; }
+    @media (prefers-reduced-motion: reduce) { .panel-fade { animation: none; } }
+  </style>
+  <g class="panel-fade"><rect x=".5" y=".5" width="899" height="257" rx="18" fill="#1b1816" stroke="#715545"/><text x="24" y="34" class="label">OPEN_SOURCE.LOG</text><text x="188" y="34" class="muted">~/projects.sh --open-source</text><path d="M20 50H880" stroke="#674d3f"/><text x="28" y="89" fill="#fff8f2" font-family="Segoe UI,Arial,sans-serif" font-size="25" font-weight="700">Building in the open.</text><text x="29" y="113" class="muted">Projects I have contributed to</text><rect x="24" y="134" width="852" height="100" rx="12" fill="#29221e" stroke="#715545"/><svg x="46" y="152" width="64" height="64" viewBox="0 0 100 100"><rect width="100" height="100" rx="8" fill="#9a2036"/><path d="M15.375 16.782v63.843a4 4 0 0 0 4 4h63.843c3.564 0 5.348-4.309 2.829-6.828L22.203 13.953c-2.52-2.52-6.828-.735-6.828 2.829" fill="#fff"/></svg><text x="132" y="181" fill="#fff7f0" font-family="Segoe UI,Arial,sans-serif" font-weight="700" font-size="23">OpenResearch</text><text x="133" y="206" class="muted">alphaXiv / OpenResearch</text><path d="M20 246H880" stroke="#674d3f"/>
+  </g>
+</svg>
