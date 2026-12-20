@@ -257,19 +257,7 @@ def main():
 
 ![Open source projects: OpenResearch, OpenCode and Excalidraw]({paths["research-open-source"]})
 '''
-    readme = f'''<details name="profile-view">
-<summary align="right">AI RESEARCH</summary>
-
-{research}
-</details>
-
-<details name="profile-view" open>
-<summary align="right">SOFTWARE ENGINEERING</summary>
-
-{software}
-</details>
-'''
-    (ROOT / "README.md").write_text(readme, encoding="utf-8")
+    (ROOT / "README.md").write_text(software, encoding="utf-8")
     (ROOT / "research.md").write_text(research, encoding="utf-8")
     for kind in KINDS:
         for old in ASSETS.glob(f"{kind}-????????????.svg"):
