@@ -25,7 +25,7 @@
   <rect x="42" y="40" width="100" height="100" rx="12" fill="none" stroke="#A4DF2E" stroke-width="2"/>
   <text x="153" y="66" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="600" letter-spacing="2" fill="#C5FF41">@DEXAROZ</text>
   <text x="151" y="112" font-family="Segoe UI, Arial, sans-serif" font-size="36" font-weight="700" fill="#F6FFE9">Eduardo Marrero González</text>
-  <text x="153" y="142" xml:space="preserve" font-family="Segoe UI, Arial, sans-serif" font-size="17" fill="#D3E5BF">AI Research | Decision Models &amp; Evaluation</text>
+  <text x="153" y="142" xml:space="preserve" font-family="Segoe UI, Arial, sans-serif" font-size="17" fill="#D3E5BF">AI Research | Machine Learning · Data Science · Evaluation</text>
 
   </g>
 </svg>

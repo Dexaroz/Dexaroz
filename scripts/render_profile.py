@@ -19,8 +19,8 @@ from contributions import fetch as fetch_contributions, render as render_contrib
 ROOT = Path(__file__).resolve().parents[1]
 ASSETS = ROOT / "assets"
 TEMPLATES = ROOT / "templates"
-KINDS = ("header", "link-website", "link-linkedin", "terminal", "skills", "projects", "contributions", "open-source", "research-header", "research-link-website", "research-link-linkedin", "research-terminal", "research-contributions", "research-open-source")
-FADE_DELAY = {"header": 0, "link-website": .15, "link-linkedin": .25, "terminal": .4, "skills": .65, "projects": .9, "contributions": 1.1, "open-source": 1.3, "research-header": 0, "research-link-website": .15, "research-link-linkedin": .25, "research-terminal": .4, "research-contributions": 1.1, "research-open-source": 1.3}
+KINDS = ("header", "link-website", "link-linkedin", "terminal", "skills", "projects", "contributions", "open-source", "research-header", "research-link-website", "research-link-linkedin", "research-galton", "research-contributions", "research-open-source")
+FADE_DELAY = {"header": 0, "link-website": .15, "link-linkedin": .25, "terminal": .4, "skills": .65, "projects": .9, "contributions": 1.1, "open-source": 1.3, "research-header": 0, "research-link-website": .15, "research-link-linkedin": .25, "research-galton": .4, "research-contributions": 1.1, "research-open-source": 1.3}
 
 
 def research_theme(svg):
@@ -86,6 +86,42 @@ def ascii_svg(value):
     return f'<text x="36" y="116" xml:space="preserve" font-family="Consolas, monospace" font-size="15" fill="#ffeadb">\n{spans}\n  </text>'
 
 
+def galton_board():
+    """Left pane of the research terminal: animated paths and a static distribution."""
+    pegs = "\n".join(
+        f'<circle cx="{213 + (column - row / 2) * 32:g}" cy="{125 + row * 24}" r="3.5" fill="#8EC838" stroke="#C5FF41" stroke-opacity=".55"/>'
+        for row in range(6) for column in range(row + 1)
+    )
+    heights = (10, 17, 26, 35, 26, 17, 10)
+    bins = "\n".join(
+        f'<rect x="{center - 11}" y="{304 - height}" width="22" height="{height}" rx="3" fill="#C5FF41" fill-opacity="{.24 + (3 - abs(index - 3)) * .1:.2f}"/>'
+        for index, (center, height) in enumerate(zip(range(117, 310, 32), heights))
+    )
+    choices = ((0, 0, 1, 0, 1, 1), (1, 0, 1, 1, 0, 1), (0, 1, 0, 0, 0, 1))
+    balls = []
+    for index, steps in enumerate(choices):
+        x = 213
+        points = ["M 213 105"]
+        for row, step in enumerate(steps):
+            x += 16 if step else -16
+            points.append(f"L {x} {125 + row * 24}")
+        points.append(f"L {x} 300")
+        balls.append(f'''<circle r="4" fill="#E7FFAD" class="moving-ball" visibility="hidden">
+      <animateMotion path="{' '.join(points)}" dur="5.4s" begin="{index * 1.8}s" repeatCount="indefinite"/>
+      <animate attributeName="visibility" values="visible;visible" dur="5.4s" begin="{index * 1.8}s" repeatCount="indefinite"/>
+      <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.05;.88;1" dur="5.4s" begin="{index * 1.8}s" repeatCount="indefinite"/>
+    </circle>''')
+    return f'''<style>@media (prefers-reduced-motion: reduce) {{ .moving-ball {{ display: none; }} }}</style>
+    <path d="M195 111V103H231V111" fill="none" stroke="#70A425"/>
+    <circle cx="213" cy="105" r="4" fill="#E7FFAD"/>
+    {pegs}
+    <path d="M104 304H322M105 267V304M321 267V304" fill="none" stroke="#70A425"/>
+    <path d="M137 268V304M169 268V304M201 268V304M233 268V304M265 268V304M297 268V304" stroke="#425C30"/>
+    {bins}
+    {' '.join(balls)}
+    <text x="213" y="319" text-anchor="middle" font-family="Consolas, monospace" font-size="10" letter-spacing="1" fill="#BDD6A7">PATTERNS EMERGE</text>'''
+
+
 def skill_icons(groups):
     entries = [tech for group in groups.values() for tech in group]
     ids = ",".join(tech["icon"] for tech in entries)
@@ -143,14 +179,14 @@ def build(config, avatar):
     name, handle = profile["name"], profile["handle"]
     mime = "image/png" if avatar.suffix.lower() == ".png" else "image/jpeg"
     avatar_data = f"data:{mime};base64,{base64.b64encode(avatar.read_bytes()).decode()}"
-    terminal_common = dict(NAME=name, HANDLE=handle, HANDLE_LOWER=handle.lower(), ASCII=ascii_svg(config["visual_map"]))
+    terminal_common = dict(NAME=name, HANDLE=handle, HANDLE_LOWER=handle.lower())
     panels = {
         "header": template("header", NAME=name, HANDLE=handle, HANDLE_UPPER=handle.upper(), ROLE=profile["role"], AVATAR=avatar_data),
-        "research-header": research_theme(template("header", NAME=name, HANDLE=handle, HANDLE_UPPER=handle.upper(), ROLE="AI Research | Decision Models & Evaluation", AVATAR=avatar_data)),
+        "research-header": research_theme(template("header", NAME=name, HANDLE=handle, HANDLE_UPPER=handle.upper(), ROLE="AI Research | Machine Learning · Data Science · Evaluation", AVATAR=avatar_data)),
         "link-website": template("link-website", WEBSITE_DISPLAY=valid_url(links["website"])),
         "link-linkedin": template("link-linkedin", LINKEDIN_DISPLAY=valid_url(links["linkedin"])),
-        "terminal": template("terminal", **terminal_common, VISUAL_LABEL="VISUAL.MAP", SYSTEM_LABEL="SYSTEM.INFO", TAGLINE="> " + profile["tagline"], TERMINAL_ROLE=profile["role"].split("|")[0].strip(), ROW1_LABEL="languages", ROW1_DOTS=".......", LANGUAGES=" · ".join(t["name"] for t in groups["languages"]), ROW2_LABEL="frontend", ROW2_DOTS="........", FRONTEND=" · ".join(t["name"] for t in groups["frontend"]), ROW3_LABEL="backend & APIs", ROW3_DOTS="..", BACKEND=" · ".join(t["name"] for t in groups["backend"])),
-        "research-terminal": research_theme(template("terminal", **terminal_common, VISUAL_LABEL="RESEARCH.MAP", SYSTEM_LABEL="METHODS.INFO", TAGLINE="> evidence before claims_", TERMINAL_ROLE="AI Researcher", ROW1_LABEL="models", ROW1_DOTS="............", LANGUAGES="Small language models", ROW2_LABEL="methods", ROW2_DOTS="...........", FRONTEND="Baselines · repeated runs", ROW3_LABEL="analysis", ROW3_DOTS="..........", BACKEND="Difficult cases")),
+        "terminal": template("terminal", **terminal_common, ASCII=ascii_svg(config["visual_map"]), VISUAL_LABEL="VISUAL.MAP", SYSTEM_LABEL="SYSTEM.INFO", TAGLINE="> " + profile["tagline"], TERMINAL_ROLE=profile["role"].split("|")[0].strip(), ROW1_LABEL="languages", ROW1_DOTS=".......", LANGUAGES=" · ".join(t["name"] for t in groups["languages"]), ROW2_LABEL="frontend", ROW2_DOTS="........", FRONTEND=" · ".join(t["name"] for t in groups["frontend"]), ROW3_LABEL="backend & APIs", ROW3_DOTS="..", BACKEND=" · ".join(t["name"] for t in groups["backend"])),
+        "research-galton": research_theme(template("terminal", **terminal_common, ASCII=galton_board(), VISUAL_LABEL="EXPERIMENT.MAP", SYSTEM_LABEL="RESEARCH.INFO", TAGLINE="", TERMINAL_ROLE="AI Researcher", ROW1_LABEL="fields", ROW1_DOTS="...........", LANGUAGES="Machine Learning · Data Science", ROW2_LABEL="methods", ROW2_DOTS="..........", FRONTEND="Experiment design · Evaluation", ROW3_LABEL="practice", ROW3_DOTS=".........", BACKEND="Reproducibility · Error analysis")).replace("~ /profile", "~ /research"),
         "skills": template("skills", NAME=name, SKILLS_DESCRIPTION="Skill Icons for " + ", ".join(t["name"] for group in groups.values() for t in group) + ".", SKILLS_CONTENT=skill_icons(groups)),
     }
     panels["projects"] = render_projects(fetch(handle, projects["count"], os.environ["GITHUB_TOKEN"]), handle)
@@ -194,7 +230,7 @@ def main():
   <a href="{html.escape(links["website"], quote=True)}"><img src="{paths["research-link-website"]}" alt="Website" width="49.4%"></a>&nbsp;&nbsp;<a href="{html.escape(links["linkedin"], quote=True)}"><img src="{paths["research-link-linkedin"]}" alt="LinkedIn" width="49.4%"></a>
 </p>
 
-![Research focus and methods]({paths["research-terminal"]})
+![AI research exploration illustrated as a Galton board]({paths["research-galton"]})
 
 ![AI research technologies and skills](assets/research-skills.svg)
 

@@ -33,14 +33,19 @@ def demo():
     assert "Another Person" in panels["header"] and "Engineer &amp; Researcher" in panels["header"]
     assert "example.com/new" in panels["link-website"]
     assert "Kotlin" in panels["terminal"] and "Another Person" in panels["terminal"]
-    assert "AI Researcher" in panels["research-terminal"] and "Baselines · repeated runs" in panels["research-terminal"]
-    assert "#C5FF41" in panels["research-terminal"]
-    for kind in ("terminal", "research-terminal"):
-        terminal = ET.fromstring(panels[kind])
-        assert terminal.attrib["viewBox"] == "0 0 900 346"
-        assert terminal.find(".//{http://www.w3.org/2000/svg}animate").attrib == {
-            "attributeName": "y", "values": "66;291;66", "dur": "3s", "repeatCount": "indefinite"
-        }
+    board = ET.fromstring(panels["research-galton"])
+    ns = "{http://www.w3.org/2000/svg}"
+    assert board.attrib["viewBox"] == "0 0 900 346"
+    assert "Machine Learning" in panels["research-galton"] and "#C5FF41" in panels["research-galton"]
+    assert len(board.findall(f".//{ns}animateMotion")) == 3
+    assert len(board.findall(f".//{ns}circle")) >= 21
+    assert "moving-ball { display: none; }" in panels["research-galton"]
+    terminal = ET.fromstring(panels["terminal"])
+    scan = {
+        "attributeName": "y", "values": "66;291;66", "dur": "3s", "repeatCount": "indefinite"
+    }
+    assert terminal.find(f".//{ns}animate").attrib == scan
+    assert any(element.attrib == scan for element in board.findall(f".//{ns}animate"))
     assert "Dexaroz pinned projects" in panels["projects"]
     assert "3 contributions" in panels["contributions"]
     for panel in panels.values():

@@ -1,10 +1,10 @@
-![Eduardo Marrero González — AI Research](assets/research-header-878535c92a89.svg)
+![Eduardo Marrero González — AI Research](assets/research-header-86b8a6d43250.svg)
 
 <p align="center">
   <a href="https://eduardomarrero.dev/es"><img src="assets/research-link-website-858ab7166919.svg" alt="Website" width="49.4%"></a>&nbsp;&nbsp;<a href="https://www.linkedin.com/in/eduardomarreroglezz/"><img src="assets/research-link-linkedin-7f4eb04e4c38.svg" alt="LinkedIn" width="49.4%"></a>
 </p>
 
-![Research focus and methods](assets/research-terminal-07eeb1b04130.svg)
+![AI research exploration illustrated as a Galton board](assets/research-galton-af9e837b81e8.svg)
 
 ![AI research technologies and skills](assets/research-skills.svg)
 
