@@ -19,8 +19,23 @@ from contributions import fetch as fetch_contributions, render as render_contrib
 ROOT = Path(__file__).resolve().parents[1]
 ASSETS = ROOT / "assets"
 TEMPLATES = ROOT / "templates"
-KINDS = ("header", "link-website", "link-linkedin", "terminal", "skills", "projects", "contributions", "open-source", "research-header")
-FADE_DELAY = {"header": 0, "link-website": .15, "link-linkedin": .25, "terminal": .4, "skills": .65, "projects": .9, "contributions": 1.1, "open-source": 1.3, "research-header": 0}
+KINDS = ("header", "link-website", "link-linkedin", "terminal", "skills", "projects", "contributions", "open-source", "research-header", "research-link-website", "research-link-linkedin", "research-contributions", "research-open-source")
+FADE_DELAY = {"header": 0, "link-website": .15, "link-linkedin": .25, "terminal": .4, "skills": .65, "projects": .9, "contributions": 1.1, "open-source": 1.3, "research-header": 0, "research-link-website": .15, "research-link-linkedin": .25, "research-contributions": 1.1, "research-open-source": 1.3}
+
+
+def research_theme(svg):
+    colors = {
+        "#ff9b6f": "#C5FF41", "#ff9063": "#C5FF41", "#ff7846": "#A4DF2E", "#ff713e": "#A4DF2E", "#ff7140": "#A4DF2E",
+        "#a9502b": "#70A425", "#ec7842": "#95CD32", "#ffc08a": "#C5FF41", "#ffd2a1": "#E2FF9B",
+        "#643923": "#31531F", "#2b2521": "#252D20", "#715545": "#506C35", "#674d3f": "#425C30",
+        "#655044": "#506C35", "#30231e": "#25301E", "#201c19": "#1B2419", "#29221e": "#222C1F",
+        "#4a3025": "#344A25", "#ffeadb": "#EAF7D8", "#d8c7bd": "#D3E5BF", "#d4b5a1": "#BDD6A7",
+        "#cfb7a7": "#BDD6A7", "#cdb6a6": "#BDD6A7", "#e6a36f": "#A9CF70", "#e2c9ad": "#D1E6AE", "#b59a87": "#A5BE91", "#e0cfc2": "#DDE9CE", "#fff8f2": "#F6FFE9",
+        "#fff4eb": "#F6FFE9", "#1b1816": "#192018",
+    }
+    for old, new in colors.items():
+        svg = svg.replace(old, new)
+    return svg.replace("A year of building.", "A year of exploring.").replace("Small steps. Useful software.", "Questions, experiments, evidence.").replace("BUILD LOG", "RESEARCH LOG")
 
 
 def escaped(value):
@@ -129,7 +144,7 @@ def build(config, avatar):
     avatar_data = f"data:{mime};base64,{base64.b64encode(avatar.read_bytes()).decode()}"
     panels = {
         "header": template("header", NAME=name, HANDLE=handle, HANDLE_UPPER=handle.upper(), ROLE=profile["role"], AVATAR=avatar_data),
-        "research-header": template("header", NAME=name, HANDLE=handle, HANDLE_UPPER=handle.upper(), ROLE="AI Research | Decision Models & Evaluation", AVATAR=avatar_data),
+        "research-header": research_theme(template("header", NAME=name, HANDLE=handle, HANDLE_UPPER=handle.upper(), ROLE="AI Research | Decision Models & Evaluation", AVATAR=avatar_data)),
         "link-website": template("link-website", WEBSITE_DISPLAY=valid_url(links["website"])),
         "link-linkedin": template("link-linkedin", LINKEDIN_DISPLAY=valid_url(links["linkedin"])),
         "terminal": template("terminal", NAME=name, HANDLE=handle, HANDLE_LOWER=handle.lower(), ASCII=ascii_svg(config["visual_map"]), TAGLINE="> " + profile["tagline"], TERMINAL_ROLE=profile["role"].split("|")[0].strip(), LANGUAGES=" · ".join(t["name"] for t in groups["languages"]), FRONTEND=" · ".join(t["name"] for t in groups["frontend"]), BACKEND=" · ".join(t["name"] for t in groups["backend"])),
@@ -138,6 +153,8 @@ def build(config, avatar):
     panels["projects"] = render_projects(fetch(handle, projects["count"], os.environ["GITHUB_TOKEN"]), handle)
     panels["contributions"] = render_contributions(fetch_contributions(handle, os.environ["GITHUB_TOKEN"]), handle)
     panels["open-source"] = template("open-source")
+    for kind in ("link-website", "link-linkedin", "contributions", "open-source"):
+        panels[f"research-{kind}"] = research_theme(panels[kind])
     return {kind: fade(svg, FADE_DELAY[kind]) for kind, svg in panels.items()}
 
 
@@ -176,7 +193,7 @@ def main():
 ![{config["profile"]["name"]} — AI Research]({paths["research-header"]})
 
 <p align="center">
-  <a href="{html.escape(links["website"], quote=True)}"><img src="{paths["link-website"]}" alt="Website" width="49.4%"></a>&nbsp;&nbsp;<a href="{html.escape(links["linkedin"], quote=True)}"><img src="{paths["link-linkedin"]}" alt="LinkedIn" width="49.4%"></a>
+  <a href="{html.escape(links["website"], quote=True)}"><img src="{paths["research-link-website"]}" alt="Website" width="49.4%"></a>&nbsp;&nbsp;<a href="{html.escape(links["linkedin"], quote=True)}"><img src="{paths["research-link-linkedin"]}" alt="LinkedIn" width="49.4%"></a>
 </p>
 
 ![Research focus and methods](assets/research-terminal.svg)
@@ -185,9 +202,9 @@ def main():
 
 ![Publications](assets/publications.svg)
 
-[![Contribution activity over the last twelve months]({paths["contributions"]})](https://github.com/{handle}?tab=overview)
+[![Contribution activity over the last twelve months]({paths["research-contributions"]})](https://github.com/{handle}?tab=overview)
 
-![Open source projects: OpenResearch, OpenCode and Excalidraw]({paths["open-source"]})
+![Open source projects: OpenResearch, OpenCode and Excalidraw]({paths["research-open-source"]})
 '''
     (ROOT / "research.md").write_text(research, encoding="utf-8")
     for kind in KINDS:
