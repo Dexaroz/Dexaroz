@@ -4,7 +4,7 @@
   <a href="https://eduardomarrero.dev/es"><img src="assets/research-link-website-858ab7166919.svg" alt="Website" width="49.4%"></a>&nbsp;&nbsp;<a href="https://www.linkedin.com/in/eduardomarreroglezz/"><img src="assets/research-link-linkedin-7f4eb04e4c38.svg" alt="LinkedIn" width="49.4%"></a>
 </p>
 
-![Research focus and methods](assets/research-terminal.svg)
+![Research focus and methods](assets/research-terminal-07eeb1b04130.svg)
 
 ![AI research technologies and skills](assets/research-skills.svg)
 

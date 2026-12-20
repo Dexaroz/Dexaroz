@@ -33,6 +33,14 @@ def demo():
     assert "Another Person" in panels["header"] and "Engineer &amp; Researcher" in panels["header"]
     assert "example.com/new" in panels["link-website"]
     assert "Kotlin" in panels["terminal"] and "Another Person" in panels["terminal"]
+    assert "AI Researcher" in panels["research-terminal"] and "Baselines · repeated runs" in panels["research-terminal"]
+    assert "#C5FF41" in panels["research-terminal"]
+    for kind in ("terminal", "research-terminal"):
+        terminal = ET.fromstring(panels[kind])
+        assert terminal.attrib["viewBox"] == "0 0 900 346"
+        assert terminal.find(".//{http://www.w3.org/2000/svg}animate").attrib == {
+            "attributeName": "y", "values": "66;291;66", "dur": "3s", "repeatCount": "indefinite"
+        }
     assert "Dexaroz pinned projects" in panels["projects"]
     assert "3 contributions" in panels["contributions"]
     for panel in panels.values():

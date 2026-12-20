@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="346" viewBox="0 0 900 346" role="img" aria-labelledby="title description">
+  <title id="title">Dexaroz terminal profile</title>
+  <desc id="description">ASCII art and a summary of Eduardo Marrero González's role and technologies.</desc>
+  <defs>
+    <linearGradient id="screen" x2="0" y2="1">
+      <stop stop-color="#222C1F"/>
+      <stop offset="1" stop-color="#1B2419"/>
+    </linearGradient>
+    <linearGradient id="scan" x2="0" y2="1">
+      <stop stop-color="#A4DF2E" stop-opacity="0"/>
+      <stop offset=".42" stop-color="#A4DF2E" stop-opacity=".17"/>
+      <stop offset=".5" stop-color="#E2FF9B" stop-opacity=".48"/>
+      <stop offset=".58" stop-color="#A4DF2E" stop-opacity=".17"/>
+      <stop offset="1" stop-color="#A4DF2E" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <style>
+    @keyframes panel-fade { from { opacity: 0; } to { opacity: 1; } }
+    .panel-fade { animation: panel-fade .65s ease-out 0.4s both; }
+    @media (prefers-reduced-motion: reduce) { .panel-fade { animation: none; } }
+  </style>
+  <g class="panel-fade">
+  <rect width="900" height="346" rx="18" fill="#192018"/>
+  <path d="M18 0h864a18 18 0 0 1 18 18v27H0V18A18 18 0 0 1 18 0Z" fill="#252D20"/>
+  <circle cx="22" cy="23" r="4" fill="#A4DF2E"/>
+  <circle cx="37" cy="23" r="4" fill="#A9CF70"/>
+  <circle cx="52" cy="23" r="4" fill="#D1E6AE"/>
+  <text x="450" y="27" text-anchor="middle" font-family="Consolas, monospace" font-size="12" fill="#BDD6A7">dexaroz@github ~ /profile</text>
+  <rect x="18" y="62" width="390" height="264" rx="10" fill="url(#screen)" stroke="#425C30"/>
+  <rect x="420" y="62" width="462" height="264" rx="10" fill="url(#screen)" stroke="#425C30"/>
+  <rect x="18" y="66" width="864" height="28" fill="url(#scan)">
+    <animate attributeName="y" values="66;291;66" dur="3s" repeatCount="indefinite"/>
+  </rect>
+  <text x="36" y="87" font-family="Consolas, monospace" font-size="12" letter-spacing="1" fill="#C5FF41">RESEARCH.MAP</text>
+  <text x="36" y="116" xml:space="preserve" font-family="Consolas, monospace" font-size="15" fill="#EAF7D8">
+    <tspan x="36" dy="0">_____</tspan>
+    <tspan x="36" dy="24">|  __ \</tspan>
+    <tspan x="36" dy="24">| |  | | _____  ____ _ _ __ ___ ____</tspan>
+    <tspan x="36" dy="24">| |  | |/ _ \ \/ / _` | &#x27;__/ _ \_  /</tspan>
+    <tspan x="36" dy="24">| |__| |  __/&gt;  &lt; (_| | | | (_) / /</tspan>
+    <tspan x="36" dy="24">|_____/ \___/_/\_\__,_|_|  \___/___|</tspan>
+  </text>
+  <text x="36" y="289" font-family="Consolas, monospace" font-size="13" fill="#C5FF41">&gt; evidence before claims_</text>
+  <text x="440" y="87" font-family="Consolas, monospace" font-size="12" letter-spacing="1" fill="#C5FF41">METHODS.INFO</text>
+  <g font-family="Consolas, monospace" font-size="14">
+    <text x="440" y="129" fill="#BDD6A7">name<tspan fill="#A5BE91">............</tspan></text><text x="580" y="129" fill="#F6FFE9">Eduardo Marrero González</text>
+    <text x="440" y="165" fill="#BDD6A7">handle<tspan fill="#A5BE91">..........</tspan></text><text x="580" y="165" fill="#F6FFE9">@Dexaroz</text>
+    <text x="440" y="201" fill="#BDD6A7">role<tspan fill="#A5BE91">............</tspan></text><text x="580" y="201" fill="#F6FFE9">AI Researcher</text>
+    <text x="440" y="237" fill="#BDD6A7">models<tspan fill="#A5BE91">............</tspan></text><text x="580" y="237" fill="#F6FFE9">Small language models</text>
+    <text x="440" y="273" fill="#BDD6A7">methods<tspan fill="#A5BE91">...........</tspan></text><text x="580" y="273" fill="#F6FFE9">Baselines · repeated runs</text>
+    <text x="440" y="309" fill="#BDD6A7">analysis<tspan fill="#A5BE91">..........</tspan></text><text x="580" y="309" fill="#F6FFE9">Difficult cases</text>
+  </g>
+  <rect x=".5" y=".5" width="899" height="345" rx="17.5" fill="none" stroke="#506C35"/>
+
+  </g>
+</svg>

@@ -19,8 +19,8 @@ from contributions import fetch as fetch_contributions, render as render_contrib
 ROOT = Path(__file__).resolve().parents[1]
 ASSETS = ROOT / "assets"
 TEMPLATES = ROOT / "templates"
-KINDS = ("header", "link-website", "link-linkedin", "terminal", "skills", "projects", "contributions", "open-source", "research-header", "research-link-website", "research-link-linkedin", "research-contributions", "research-open-source")
-FADE_DELAY = {"header": 0, "link-website": .15, "link-linkedin": .25, "terminal": .4, "skills": .65, "projects": .9, "contributions": 1.1, "open-source": 1.3, "research-header": 0, "research-link-website": .15, "research-link-linkedin": .25, "research-contributions": 1.1, "research-open-source": 1.3}
+KINDS = ("header", "link-website", "link-linkedin", "terminal", "skills", "projects", "contributions", "open-source", "research-header", "research-link-website", "research-link-linkedin", "research-terminal", "research-contributions", "research-open-source")
+FADE_DELAY = {"header": 0, "link-website": .15, "link-linkedin": .25, "terminal": .4, "skills": .65, "projects": .9, "contributions": 1.1, "open-source": 1.3, "research-header": 0, "research-link-website": .15, "research-link-linkedin": .25, "research-terminal": .4, "research-contributions": 1.1, "research-open-source": 1.3}
 
 
 def research_theme(svg):
@@ -31,7 +31,8 @@ def research_theme(svg):
         "#655044": "#506C35", "#705342": "#506C35", "#30231e": "#25301E", "#201c19": "#1B2419", "#29221e": "#222C1F", "#241e1a": "#222C1F", "#251a15": "#192018",
         "#4a3025": "#344A25", "#ffeadb": "#EAF7D8", "#d8c7bd": "#D3E5BF", "#d4b5a1": "#BDD6A7",
         "#cfb7a7": "#BDD6A7", "#cdb6a6": "#BDD6A7", "#e6a36f": "#A9CF70", "#e2c9ad": "#D1E6AE", "#b59a87": "#A5BE91", "#e0cfc2": "#DDE9CE", "#fff8f2": "#F6FFE9",
-        "#fff4eb": "#F6FFE9", "#1b1816": "#192018",
+        "#fff4eb": "#F6FFE9", "#1b1816": "#192018", "#1c1917": "#1B2419", "#2b221d": "#252D20",
+        "#ffc49e": "#E2FF9B", "#caad9b": "#BDD6A7", "#c2a18e": "#A5BE91",
     }
     for old, new in colors.items():
         svg = svg.replace(old, new)
@@ -142,12 +143,14 @@ def build(config, avatar):
     name, handle = profile["name"], profile["handle"]
     mime = "image/png" if avatar.suffix.lower() == ".png" else "image/jpeg"
     avatar_data = f"data:{mime};base64,{base64.b64encode(avatar.read_bytes()).decode()}"
+    terminal_common = dict(NAME=name, HANDLE=handle, HANDLE_LOWER=handle.lower(), ASCII=ascii_svg(config["visual_map"]))
     panels = {
         "header": template("header", NAME=name, HANDLE=handle, HANDLE_UPPER=handle.upper(), ROLE=profile["role"], AVATAR=avatar_data),
         "research-header": research_theme(template("header", NAME=name, HANDLE=handle, HANDLE_UPPER=handle.upper(), ROLE="AI Research | Decision Models & Evaluation", AVATAR=avatar_data)),
         "link-website": template("link-website", WEBSITE_DISPLAY=valid_url(links["website"])),
         "link-linkedin": template("link-linkedin", LINKEDIN_DISPLAY=valid_url(links["linkedin"])),
-        "terminal": template("terminal", NAME=name, HANDLE=handle, HANDLE_LOWER=handle.lower(), ASCII=ascii_svg(config["visual_map"]), TAGLINE="> " + profile["tagline"], TERMINAL_ROLE=profile["role"].split("|")[0].strip(), LANGUAGES=" · ".join(t["name"] for t in groups["languages"]), FRONTEND=" · ".join(t["name"] for t in groups["frontend"]), BACKEND=" · ".join(t["name"] for t in groups["backend"])),
+        "terminal": template("terminal", **terminal_common, VISUAL_LABEL="VISUAL.MAP", SYSTEM_LABEL="SYSTEM.INFO", TAGLINE="> " + profile["tagline"], TERMINAL_ROLE=profile["role"].split("|")[0].strip(), ROW1_LABEL="languages", ROW1_DOTS=".......", LANGUAGES=" · ".join(t["name"] for t in groups["languages"]), ROW2_LABEL="frontend", ROW2_DOTS="........", FRONTEND=" · ".join(t["name"] for t in groups["frontend"]), ROW3_LABEL="backend & APIs", ROW3_DOTS="..", BACKEND=" · ".join(t["name"] for t in groups["backend"])),
+        "research-terminal": research_theme(template("terminal", **terminal_common, VISUAL_LABEL="RESEARCH.MAP", SYSTEM_LABEL="METHODS.INFO", TAGLINE="> evidence before claims_", TERMINAL_ROLE="AI Researcher", ROW1_LABEL="models", ROW1_DOTS="............", LANGUAGES="Small language models", ROW2_LABEL="methods", ROW2_DOTS="...........", FRONTEND="Baselines · repeated runs", ROW3_LABEL="analysis", ROW3_DOTS="..........", BACKEND="Difficult cases")),
         "skills": template("skills", NAME=name, SKILLS_DESCRIPTION="Skill Icons for " + ", ".join(t["name"] for group in groups.values() for t in group) + ".", SKILLS_CONTENT=skill_icons(groups)),
     }
     panels["projects"] = render_projects(fetch(handle, projects["count"], os.environ["GITHUB_TOKEN"]), handle)
@@ -191,7 +194,7 @@ def main():
   <a href="{html.escape(links["website"], quote=True)}"><img src="{paths["research-link-website"]}" alt="Website" width="49.4%"></a>&nbsp;&nbsp;<a href="{html.escape(links["linkedin"], quote=True)}"><img src="{paths["research-link-linkedin"]}" alt="LinkedIn" width="49.4%"></a>
 </p>
 
-![Research focus and methods](assets/research-terminal.svg)
+![Research focus and methods]({paths["research-terminal"]})
 
 ![AI research technologies and skills](assets/research-skills.svg)
 

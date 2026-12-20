@@ -25,17 +25,17 @@
   <rect x="18" y="66" width="864" height="28" fill="url(#scan)">
     <animate attributeName="y" values="66;291;66" dur="3s" repeatCount="indefinite"/>
   </rect>
-  <text x="36" y="87" font-family="Consolas, monospace" font-size="12" letter-spacing="1" fill="#ff9063">VISUAL.MAP</text>
+  <text x="36" y="87" font-family="Consolas, monospace" font-size="12" letter-spacing="1" fill="#ff9063">{{VISUAL_LABEL}}</text>
   {{ASCII}}
   <text x="36" y="289" font-family="Consolas, monospace" font-size="13" fill="#ff9063">{{TAGLINE}}</text>
-  <text x="440" y="87" font-family="Consolas, monospace" font-size="12" letter-spacing="1" fill="#ff9063">SYSTEM.INFO</text>
+  <text x="440" y="87" font-family="Consolas, monospace" font-size="12" letter-spacing="1" fill="#ff9063">{{SYSTEM_LABEL}}</text>
   <g font-family="Consolas, monospace" font-size="14">
     <text x="440" y="129" fill="#caad9b">name<tspan fill="#c2a18e">............</tspan></text><text x="580" y="129" fill="#fff4eb">{{NAME}}</text>
     <text x="440" y="165" fill="#caad9b">handle<tspan fill="#c2a18e">..........</tspan></text><text x="580" y="165" fill="#fff4eb">@{{HANDLE}}</text>
     <text x="440" y="201" fill="#caad9b">role<tspan fill="#c2a18e">............</tspan></text><text x="580" y="201" fill="#fff4eb">{{TERMINAL_ROLE}}</text>
-    <text x="440" y="237" fill="#caad9b">languages<tspan fill="#c2a18e">.......</tspan></text><text x="580" y="237" fill="#fff4eb">{{LANGUAGES}}</text>
-    <text x="440" y="273" fill="#caad9b">frontend<tspan fill="#c2a18e">........</tspan></text><text x="580" y="273" fill="#fff4eb">{{FRONTEND}}</text>
-    <text x="440" y="309" fill="#caad9b">backend &amp; APIs<tspan fill="#c2a18e">..</tspan></text><text x="580" y="309" fill="#fff4eb">{{BACKEND}}</text>
+    <text x="440" y="237" fill="#caad9b">{{ROW1_LABEL}}<tspan fill="#c2a18e">{{ROW1_DOTS}}</tspan></text><text x="580" y="237" fill="#fff4eb">{{LANGUAGES}}</text>
+    <text x="440" y="273" fill="#caad9b">{{ROW2_LABEL}}<tspan fill="#c2a18e">{{ROW2_DOTS}}</tspan></text><text x="580" y="273" fill="#fff4eb">{{FRONTEND}}</text>
+    <text x="440" y="309" fill="#caad9b">{{ROW3_LABEL}}<tspan fill="#c2a18e">{{ROW3_DOTS}}</tspan></text><text x="580" y="309" fill="#fff4eb">{{BACKEND}}</text>
   </g>
   <rect x=".5" y=".5" width="899" height="345" rx="17.5" fill="none" stroke="#715545"/>
 </svg>
