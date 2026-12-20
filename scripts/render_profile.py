@@ -20,7 +20,7 @@ ROOT = Path(__file__).resolve().parents[1]
 ASSETS = ROOT / "assets"
 TEMPLATES = ROOT / "templates"
 KINDS = ("header", "link-website", "link-linkedin", "terminal", "skills", "projects", "contributions", "open-source", "research-header", "research-link-website", "research-link-linkedin", "research-galton", "research-contributions", "research-open-source")
-FADE_DELAY = {"header": 0, "link-website": .15, "link-linkedin": .25, "terminal": .4, "skills": .65, "projects": .9, "contributions": 1.1, "open-source": 1.3, "research-header": 0, "research-link-website": .15, "research-link-linkedin": .25, "research-galton": .4, "research-contributions": 1.1, "research-open-source": 1.3}
+FADE_DELAY = {"header": 0, "link-website": .15, "link-linkedin": .25, "terminal": .4, "skills": .65, "projects": .9, "contributions": 1.1, "open-source": 1.3, "research-header": 0, "research-link-website": .15, "research-link-linkedin": .25, "research-contributions": 1.1, "research-open-source": 1.3}
 
 
 def research_theme(svg):
@@ -46,7 +46,7 @@ def escaped(value):
 def template(name, **values):
     result = (TEMPLATES / f"{name}.svg").read_text(encoding="utf-8")
     for key, value in values.items():
-        result = result.replace("{{" + key + "}}", escaped(value) if key not in {"AVATAR", "ASCII", "SKILLS_CONTENT"} else value)
+        result = result.replace("{{" + key + "}}", escaped(value) if key not in {"AVATAR", "ASCII", "SKILLS_CONTENT", "SCANLINE"} else value)
     if "{{" in result:
         raise ValueError(f"Unfilled placeholder in {name}.svg")
     ET.fromstring(result)
@@ -180,13 +180,16 @@ def build(config, avatar):
     mime = "image/png" if avatar.suffix.lower() == ".png" else "image/jpeg"
     avatar_data = f"data:{mime};base64,{base64.b64encode(avatar.read_bytes()).decode()}"
     terminal_common = dict(NAME=name, HANDLE=handle, HANDLE_LOWER=handle.lower())
+    scanline = '''<rect x="18" y="66" width="864" height="28" fill="url(#scan)">
+    <animate attributeName="y" values="66;291;66" dur="3s" repeatCount="indefinite"/>
+  </rect>'''
     panels = {
         "header": template("header", NAME=name, HANDLE=handle, HANDLE_UPPER=handle.upper(), ROLE=profile["role"], AVATAR=avatar_data),
         "research-header": research_theme(template("header", NAME=name, HANDLE=handle, HANDLE_UPPER=handle.upper(), ROLE="AI Research | Machine Learning · Data Science · Evaluation", AVATAR=avatar_data)),
         "link-website": template("link-website", WEBSITE_DISPLAY=valid_url(links["website"])),
         "link-linkedin": template("link-linkedin", LINKEDIN_DISPLAY=valid_url(links["linkedin"])),
-        "terminal": template("terminal", **terminal_common, ASCII=ascii_svg(config["visual_map"]), VISUAL_LABEL="VISUAL.MAP", SYSTEM_LABEL="SYSTEM.INFO", TAGLINE="> " + profile["tagline"], TERMINAL_ROLE=profile["role"].split("|")[0].strip(), ROW1_LABEL="languages", ROW1_DOTS=".......", LANGUAGES=" · ".join(t["name"] for t in groups["languages"]), ROW2_LABEL="frontend", ROW2_DOTS="........", FRONTEND=" · ".join(t["name"] for t in groups["frontend"]), ROW3_LABEL="backend & APIs", ROW3_DOTS="..", BACKEND=" · ".join(t["name"] for t in groups["backend"])),
-        "research-galton": research_theme(template("terminal", **terminal_common, ASCII=galton_board(), VISUAL_LABEL="EXPERIMENT.MAP", SYSTEM_LABEL="RESEARCH.INFO", TAGLINE="", TERMINAL_ROLE="AI Researcher", ROW1_LABEL="fields", ROW1_DOTS="...........", LANGUAGES="Machine Learning · Data Science", ROW2_LABEL="methods", ROW2_DOTS="..........", FRONTEND="Experiment design · Evaluation", ROW3_LABEL="practice", ROW3_DOTS=".........", BACKEND="Reproducibility · Error analysis")).replace("~ /profile", "~ /research"),
+        "terminal": template("terminal", **terminal_common, SCANLINE=scanline, ASCII=ascii_svg(config["visual_map"]), VISUAL_LABEL="VISUAL.MAP", SYSTEM_LABEL="SYSTEM.INFO", TAGLINE="> " + profile["tagline"], TERMINAL_ROLE=profile["role"].split("|")[0].strip(), ROW1_LABEL="languages", ROW1_DOTS=".......", LANGUAGES=" · ".join(t["name"] for t in groups["languages"]), ROW2_LABEL="frontend", ROW2_DOTS="........", FRONTEND=" · ".join(t["name"] for t in groups["frontend"]), ROW3_LABEL="backend & APIs", ROW3_DOTS="..", BACKEND=" · ".join(t["name"] for t in groups["backend"])),
+        "research-galton": research_theme(template("terminal", **terminal_common, SCANLINE="", ASCII=galton_board(), VISUAL_LABEL="EXPERIMENT.MAP", SYSTEM_LABEL="RESEARCH.INFO", TAGLINE="", TERMINAL_ROLE="AI Researcher", ROW1_LABEL="fields", ROW1_DOTS="...........", LANGUAGES="Machine Learning · Data Science", ROW2_LABEL="methods", ROW2_DOTS="..........", FRONTEND="Experiment design · Evaluation", ROW3_LABEL="practice", ROW3_DOTS=".........", BACKEND="Reproducibility · Error analysis")).replace("~ /profile", "~ /research"),
         "skills": template("skills", NAME=name, SKILLS_DESCRIPTION="Skill Icons for " + ", ".join(t["name"] for group in groups.values() for t in group) + ".", SKILLS_CONTENT=skill_icons(groups)),
     }
     panels["projects"] = render_projects(fetch(handle, projects["count"], os.environ["GITHUB_TOKEN"]), handle)
@@ -194,7 +197,7 @@ def build(config, avatar):
     panels["open-source"] = template("open-source")
     for kind in ("link-website", "link-linkedin", "contributions", "open-source"):
         panels[f"research-{kind}"] = research_theme(panels[kind])
-    return {kind: fade(svg, FADE_DELAY[kind]) for kind, svg in panels.items()}
+    return {kind: svg if kind == "research-galton" else fade(svg, FADE_DELAY[kind]) for kind, svg in panels.items()}
 
 
 def main():

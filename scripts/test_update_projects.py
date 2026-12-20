@@ -40,17 +40,21 @@ def demo():
     assert len(board.findall(f".//{ns}animateMotion")) == 3
     assert len(board.findall(f".//{ns}circle")) >= 21
     assert "moving-ball { display: none; }" in panels["research-galton"]
+    assert 'class="panel-fade"' not in panels["research-galton"]
+    assert not any(rect.attrib.get("fill") == "url(#scan)" for rect in board.findall(f".//{ns}rect"))
     terminal = ET.fromstring(panels["terminal"])
     scan = {
         "attributeName": "y", "values": "66;291;66", "dur": "3s", "repeatCount": "indefinite"
     }
     assert terminal.find(f".//{ns}animate").attrib == scan
-    assert any(element.attrib == scan for element in board.findall(f".//{ns}animate"))
+    assert not any(element.attrib == scan for element in board.findall(f".//{ns}animate"))
     assert "Dexaroz pinned projects" in panels["projects"]
     assert "3 contributions" in panels["contributions"]
-    for panel in panels.values():
+    for kind, panel in panels.items():
         ET.fromstring(panel)
-        assert 'class="panel-fade"' in panel and "prefers-reduced-motion" in panel
+        assert "prefers-reduced-motion" in panel
+        if kind != "research-galton":
+            assert 'class="panel-fade"' in panel
 
 
 if __name__ == "__main__":

@@ -14,12 +14,6 @@
       <stop offset="1" stop-color="#A4DF2E" stop-opacity="0"/>
     </linearGradient>
   </defs>
-  <style>
-    @keyframes panel-fade { from { opacity: 0; } to { opacity: 1; } }
-    .panel-fade { animation: panel-fade .65s ease-out 0.4s both; }
-    @media (prefers-reduced-motion: reduce) { .panel-fade { animation: none; } }
-  </style>
-  <g class="panel-fade">
   <rect width="900" height="346" rx="18" fill="#192018"/>
   <path d="M18 0h864a18 18 0 0 1 18 18v27H0V18A18 18 0 0 1 18 0Z" fill="#252D20"/>
   <circle cx="22" cy="23" r="4" fill="#A4DF2E"/>
@@ -28,9 +22,7 @@
   <text x="450" y="27" text-anchor="middle" font-family="Consolas, monospace" font-size="12" fill="#BDD6A7">dexaroz@github ~ /research</text>
   <rect x="18" y="62" width="390" height="264" rx="10" fill="url(#screen)" stroke="#425C30"/>
   <rect x="420" y="62" width="462" height="264" rx="10" fill="url(#screen)" stroke="#425C30"/>
-  <rect x="18" y="66" width="864" height="28" fill="url(#scan)">
-    <animate attributeName="y" values="66;291;66" dur="3s" repeatCount="indefinite"/>
-  </rect>
+  
   <text x="36" y="87" font-family="Consolas, monospace" font-size="12" letter-spacing="1" fill="#C5FF41">EXPERIMENT.MAP</text>
   <style>@media (prefers-reduced-motion: reduce) { .moving-ball { display: none; } }</style>
     <path d="M195 111V103H231V111" fill="none" stroke="#70A425"/>
@@ -90,6 +82,4 @@
     <text x="440" y="309" fill="#BDD6A7">practice<tspan fill="#A5BE91">.........</tspan></text><text x="580" y="309" fill="#F6FFE9">Reproducibility · Error analysis</text>
   </g>
   <rect x=".5" y=".5" width="899" height="345" rx="17.5" fill="none" stroke="#506C35"/>
-
-  </g>
 </svg>
