@@ -19,8 +19,8 @@ from contributions import fetch as fetch_contributions, render as render_contrib
 ROOT = Path(__file__).resolve().parents[1]
 ASSETS = ROOT / "assets"
 TEMPLATES = ROOT / "templates"
-KINDS = ("header", "link-website", "link-linkedin", "terminal", "skills", "projects", "contributions", "open-source")
-FADE_DELAY = {"header": 0, "link-website": .15, "link-linkedin": .25, "terminal": .4, "skills": .65, "projects": .9, "contributions": 1.1, "open-source": 1.3}
+KINDS = ("header", "link-website", "link-linkedin", "terminal", "skills", "projects", "contributions", "open-source", "research-header")
+FADE_DELAY = {"header": 0, "link-website": .15, "link-linkedin": .25, "terminal": .4, "skills": .65, "projects": .9, "contributions": 1.1, "open-source": 1.3, "research-header": 0}
 
 
 def escaped(value):
@@ -129,6 +129,7 @@ def build(config, avatar):
     avatar_data = f"data:{mime};base64,{base64.b64encode(avatar.read_bytes()).decode()}"
     panels = {
         "header": template("header", NAME=name, HANDLE=handle, HANDLE_UPPER=handle.upper(), ROLE=profile["role"], AVATAR=avatar_data),
+        "research-header": template("header", NAME=name, HANDLE=handle, HANDLE_UPPER=handle.upper(), ROLE="AI Research | Decision Models & Evaluation", AVATAR=avatar_data),
         "link-website": template("link-website", WEBSITE_DISPLAY=valid_url(links["website"])),
         "link-linkedin": template("link-linkedin", LINKEDIN_DISPLAY=valid_url(links["linkedin"])),
         "terminal": template("terminal", NAME=name, HANDLE=handle, HANDLE_LOWER=handle.lower(), ASCII=ascii_svg(config["visual_map"]), TAGLINE="> " + profile["tagline"], TERMINAL_ROLE=profile["role"].split("|")[0].strip(), LANGUAGES=" · ".join(t["name"] for t in groups["languages"]), FRONTEND=" · ".join(t["name"] for t in groups["frontend"]), BACKEND=" · ".join(t["name"] for t in groups["backend"])),
@@ -170,6 +171,25 @@ def main():
 ![Open source projects: OpenResearch, OpenCode and Excalidraw]({paths["open-source"]})
 '''
     (ROOT / "README.md").write_text(readme, encoding="utf-8")
+    research = f'''<p align="right"><a href="https://github.com/{handle}"><img src="assets/switch-research.svg" alt="Switch from AI Research to Software Engineering" width="218"></a></p>
+
+![{config["profile"]["name"]} — AI Research]({paths["research-header"]})
+
+<p align="center">
+  <a href="{html.escape(links["website"], quote=True)}"><img src="{paths["link-website"]}" alt="Website" width="49.4%"></a>&nbsp;&nbsp;<a href="{html.escape(links["linkedin"], quote=True)}"><img src="{paths["link-linkedin"]}" alt="LinkedIn" width="49.4%"></a>
+</p>
+
+![Research focus and methods](assets/research-terminal.svg)
+
+![AI research technologies and skills](assets/research-skills.svg)
+
+![Publications](assets/publications.svg)
+
+[![Contribution activity over the last twelve months]({paths["contributions"]})](https://github.com/{handle}?tab=overview)
+
+![Open source projects: OpenResearch, OpenCode and Excalidraw]({paths["open-source"]})
+'''
+    (ROOT / "research.md").write_text(research, encoding="utf-8")
     for kind in KINDS:
         for old in ASSETS.glob(f"{kind}-????????????.svg"):
             if old.relative_to(ROOT).as_posix() != paths[kind]:

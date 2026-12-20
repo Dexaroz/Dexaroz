@@ -1,17 +1,17 @@
 <p align="right"><a href="https://github.com/Dexaroz"><img src="assets/switch-research.svg" alt="Switch from AI Research to Software Engineering" width="218"></a></p>
 
-![Eduardo Marrero González · AI Research](assets/research-profile.svg)
+![Eduardo Marrero González — AI Research](assets/research-header-d0738cd001d8.svg)
 
-## Research focus
+<p align="center">
+  <a href="https://eduardomarrero.dev/es"><img src="assets/link-website-13a76339d86f.svg" alt="Website" width="49.4%"></a>&nbsp;&nbsp;<a href="https://www.linkedin.com/in/eduardomarreroglezz/"><img src="assets/link-linkedin-afad31552751.svg" alt="LinkedIn" width="49.4%"></a>
+</p>
 
-I study how small language models make structured decisions and how to evaluate those decisions reliably. My current work centers on typed outputs, calibration, reproducible comparisons, and error analysis.
+![Research focus and methods](assets/research-terminal.svg)
 
-## Current work
+![AI research technologies and skills](assets/research-skills.svg)
 
-**Decision-model evaluation.** I am building a visual sandbox to compare models on `choice`, `score`, and yes/no tasks. It records repeated runs, keeps the original inputs and responses, and makes difficult cases inspectable. The current test cases are exploratory; I do not present them as validated scientific results.
+![Publications](assets/publications.svg)
 
-**Research tooling.** I contribute to [OpenResearch](https://github.com/alphaXiv/OpenResearch), which helps agents plan, run, and inspect experiments.
+[![Contribution activity over the last twelve months](assets/contributions-72e273fcdeea.svg)](https://github.com/Dexaroz?tab=overview)
 
-## Research outputs
-
-This space will link to public protocols, datasets, results, and papers as they become available. Each result will distinguish exploratory observations from confirmed findings.
+![Open source projects: OpenResearch, OpenCode and Excalidraw](assets/open-source-8f54f311a91f.svg)
