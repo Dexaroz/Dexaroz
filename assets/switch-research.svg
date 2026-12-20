@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="218" height="34" viewBox="0 0 218 34" role="img" aria-labelledby="title">
+  <title id="title">AI Research selected · switch to Software Engineering</title>
+  <rect x=".5" y=".5" width="217" height="33" rx="17" fill="#29221e" stroke="#715545"/>
+  <text x="55" y="21" text-anchor="middle" fill="#d4b5a1" font-family="Consolas,monospace" font-size="11">SOFTWARE</text>
+  <rect x="111" y="4" width="103" height="26" rx="13" fill="#a9502b"/>
+  <text x="162" y="21" text-anchor="middle" fill="#fff8f2" font-family="Consolas,monospace" font-size="11">AI RESEARCH</text>
+</svg>

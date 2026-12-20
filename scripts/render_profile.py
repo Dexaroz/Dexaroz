@@ -151,7 +151,9 @@ def main():
         paths[kind] = path.relative_to(ROOT).as_posix()
     links = config["links"]
     handle = config["profile"]["handle"]
-    readme = f'''![{config["profile"]["name"]} — {handle}]({paths["header"]})
+    readme = f'''<p align="right"><a href="https://github.com/{handle}/{handle}/blob/main/research.md"><img src="assets/switch-software.svg" alt="Switch from Software Engineering to AI Research" width="218"></a></p>
+
+![{config["profile"]["name"]} — {handle}]({paths["header"]})
 
 <p align="center">
   <a href="{html.escape(links["website"], quote=True)}"><img src="{paths["link-website"]}" alt="Website: {valid_url(links["website"])}" width="49.4%"></a>&nbsp;&nbsp;<a href="{html.escape(links["linkedin"], quote=True)}"><img src="{paths["link-linkedin"]}" alt="LinkedIn: {valid_url(links["linkedin"])}" width="49.4%"></a>
