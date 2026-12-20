@@ -1,4 +1,5 @@
 import xml.etree.ElementTree as ET
+from collections import Counter
 from unittest.mock import patch
 
 from update_projects import render
@@ -37,7 +38,13 @@ def demo():
     ns = "{http://www.w3.org/2000/svg}"
     assert board.attrib["viewBox"] == "0 0 900 346"
     assert "Machine Learning" in panels["research-galton"] and "#C5FF41" in panels["research-galton"]
-    assert len(board.findall(f".//{ns}animateMotion")) == 3
+    moving = board.findall(f".//{ns}circle[@class='moving-ball']")
+    settled = board.findall(f".//{ns}circle[@class='settled-ball']")
+    assert len(moving) == len(settled) == 28
+    landings = Counter(int(ball.find(f"{ns}animateMotion").attrib["path"].split()[-2]) for ball in moving)
+    deposits = Counter(117 + round((float(ball.attrib["cx"]) - 117) / 32) * 32 for ball in settled)
+    assert landings == deposits
+    assert all(ball.find(f"{ns}animateMotion").attrib["path"].count(" Q ") == 6 for ball in moving)
     assert len(board.findall(f".//{ns}circle")) >= 21
     assert "moving-ball { display: none; }" in panels["research-galton"]
     assert 'class="panel-fade"' not in panels["research-galton"]

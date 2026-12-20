@@ -4,6 +4,7 @@ import base64
 import hashlib
 import html
 import os
+import random
 import re
 import urllib.parse
 import urllib.request
@@ -46,7 +47,7 @@ def escaped(value):
 def template(name, **values):
     result = (TEMPLATES / f"{name}.svg").read_text(encoding="utf-8")
     for key, value in values.items():
-        result = result.replace("{{" + key + "}}", escaped(value) if key not in {"AVATAR", "ASCII", "SKILLS_CONTENT", "SCANLINE"} else value)
+        result = result.replace("{{" + key + "}}", escaped(value) if key not in {"AVATAR", "ASCII", "SKILLS_CONTENT", "SCANLINE", "DESCRIPTION"} else value)
     if "{{" in result:
         raise ValueError(f"Unfilled placeholder in {name}.svg")
     ET.fromstring(result)
@@ -87,39 +88,52 @@ def ascii_svg(value):
 
 
 def galton_board():
-    """Left pane of the research terminal: animated paths and a static distribution."""
+    """Simulate 28 fair left/right decisions at six peg rows per trial."""
     pegs = "\n".join(
         f'<circle cx="{213 + (column - row / 2) * 32:g}" cy="{125 + row * 24}" r="3.5" fill="#8EC838" stroke="#C5FF41" stroke-opacity=".55"/>'
         for row in range(6) for column in range(row + 1)
     )
-    heights = (10, 17, 26, 35, 26, 17, 10)
-    bins = "\n".join(
-        f'<rect x="{center - 11}" y="{304 - height}" width="22" height="{height}" rx="3" fill="#C5FF41" fill-opacity="{.24 + (3 - abs(index - 3)) * .1:.2f}"/>'
-        for index, (center, height) in enumerate(zip(range(117, 310, 32), heights))
-    )
-    choices = ((0, 0, 1, 0, 1, 1), (1, 0, 1, 1, 0, 1), (0, 1, 0, 0, 0, 1))
-    balls = []
-    for index, steps in enumerate(choices):
-        x = 213
-        points = ["M 213 105"]
+    rng = random.Random(42)
+    cycle, travel, interval = 17, 3.1, .42
+    motion_end = travel / cycle
+    counts = [0] * 7
+    moving, settled = [], []
+    for index in range(28):
+        steps = [rng.getrandbits(1) for _ in range(6)]
+        launch = index * interval
+        points = ["M 213 105", "L 213 117"]
+        rights = 0
         for row, step in enumerate(steps):
-            x += 16 if step else -16
-            points.append(f"L {x} {125 + row * 24}")
-        points.append(f"L {x} 300")
-        balls.append(f'''<circle r="4" fill="#E7FFAD" class="moving-ball" visibility="hidden">
-      <animateMotion path="{' '.join(points)}" dur="5.4s" begin="{index * 1.8}s" repeatCount="indefinite"/>
-      <animate attributeName="visibility" values="visible;visible" dur="5.4s" begin="{index * 1.8}s" repeatCount="indefinite"/>
-      <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.05;.88;1" dur="5.4s" begin="{index * 1.8}s" repeatCount="indefinite"/>
+            peg_x = 213 + (rights - row / 2) * 32
+            rights += step
+            next_x = 213 + (rights - (row + 1) / 2) * 32
+            direction = 1 if step else -1
+            if row < 5:
+                points.append(f"Q {peg_x + direction * 11:g} {129 + row * 24} {next_x:g} {141 + row * 24}")
+            else:
+                points.append(f"Q {peg_x + direction * 13:g} 263 {next_x:g} 297")
+        bin_x = 117 + rights * 32
+        slot = counts[rights]
+        counts[rights] += 1
+        settled_x = bin_x + (slot % 3 - 1) * 6.5
+        settled_y = 299 - (slot // 3) * 6.5
+        arrival = (launch + travel) / cycle
+        moving.append(f'''<circle r="3.8" fill="#E7FFAD" class="moving-ball" visibility="hidden">
+      <animateMotion path="{' '.join(points)}" dur="{cycle}s" begin="{launch:.2f}s" keyPoints="0;1;1" keyTimes="0;{motion_end:.5f};1" calcMode="linear" repeatCount="indefinite"/>
+      <animate attributeName="visibility" values="visible;visible;hidden;hidden" keyTimes="0;{motion_end:.5f};{motion_end + .0001:.5f};1" calcMode="discrete" dur="{cycle}s" begin="{launch:.2f}s" repeatCount="indefinite"/>
     </circle>''')
-    return f'''<style>@media (prefers-reduced-motion: reduce) {{ .moving-ball {{ display: none; }} }}</style>
+        settled.append(f'''<circle cx="{settled_x:g}" cy="{settled_y:g}" r="3" fill="#C5FF41" opacity="0" class="settled-ball">
+      <animate attributeName="opacity" values="0;0;1;1" keyTimes="0;{arrival:.5f};{arrival + .0001:.5f};1" dur="{cycle}s" repeatCount="indefinite"/>
+    </circle>''')
+    return f'''<style>@media (prefers-reduced-motion: reduce) {{ .moving-ball {{ display: none; }} .settled-ball {{ opacity: .8 !important; }} }}</style>
     <path d="M195 111V103H231V111" fill="none" stroke="#70A425"/>
     <circle cx="213" cy="105" r="4" fill="#E7FFAD"/>
     {pegs}
     <path d="M104 304H322M105 267V304M321 267V304" fill="none" stroke="#70A425"/>
     <path d="M137 268V304M169 268V304M201 268V304M233 268V304M265 268V304M297 268V304" stroke="#425C30"/>
-    {bins}
-    {' '.join(balls)}
-    <text x="213" y="319" text-anchor="middle" font-family="Consolas, monospace" font-size="10" letter-spacing="1" fill="#BDD6A7">PATTERNS EMERGE</text>'''
+    {' '.join(settled)}
+    {' '.join(moving)}
+    <text x="213" y="319" text-anchor="middle" font-family="Consolas, monospace" font-size="10" letter-spacing="1" fill="#BDD6A7">28 TRIALS · P(L)=P(R)=0.5</text>'''
 
 
 def skill_icons(groups):
@@ -188,8 +202,8 @@ def build(config, avatar):
         "research-header": research_theme(template("header", NAME=name, HANDLE=handle, HANDLE_UPPER=handle.upper(), ROLE="AI Research | Machine Learning · Data Science · Evaluation", AVATAR=avatar_data)),
         "link-website": template("link-website", WEBSITE_DISPLAY=valid_url(links["website"])),
         "link-linkedin": template("link-linkedin", LINKEDIN_DISPLAY=valid_url(links["linkedin"])),
-        "terminal": template("terminal", **terminal_common, SCANLINE=scanline, ASCII=ascii_svg(config["visual_map"]), VISUAL_LABEL="VISUAL.MAP", SYSTEM_LABEL="SYSTEM.INFO", TAGLINE="> " + profile["tagline"], TERMINAL_ROLE=profile["role"].split("|")[0].strip(), ROW1_LABEL="languages", ROW1_DOTS=".......", LANGUAGES=" · ".join(t["name"] for t in groups["languages"]), ROW2_LABEL="frontend", ROW2_DOTS="........", FRONTEND=" · ".join(t["name"] for t in groups["frontend"]), ROW3_LABEL="backend & APIs", ROW3_DOTS="..", BACKEND=" · ".join(t["name"] for t in groups["backend"])),
-        "research-galton": research_theme(template("terminal", **terminal_common, SCANLINE="", ASCII=galton_board(), VISUAL_LABEL="EXPERIMENT.MAP", SYSTEM_LABEL="RESEARCH.INFO", TAGLINE="", TERMINAL_ROLE="AI Researcher", ROW1_LABEL="fields", ROW1_DOTS="...........", LANGUAGES="Machine Learning · Data Science", ROW2_LABEL="methods", ROW2_DOTS="..........", FRONTEND="Experiment design · Evaluation", ROW3_LABEL="practice", ROW3_DOTS=".........", BACKEND="Reproducibility · Error analysis")).replace("~ /profile", "~ /research"),
+        "terminal": template("terminal", **terminal_common, DESCRIPTION=f"ASCII art and a summary of {escaped(name)}'s role and technologies.", SCANLINE=scanline, ASCII=ascii_svg(config["visual_map"]), VISUAL_LABEL="VISUAL.MAP", SYSTEM_LABEL="SYSTEM.INFO", TAGLINE="> " + profile["tagline"], TERMINAL_ROLE=profile["role"].split("|")[0].strip(), ROW1_LABEL="languages", ROW1_DOTS=".......", LANGUAGES=" · ".join(t["name"] for t in groups["languages"]), ROW2_LABEL="frontend", ROW2_DOTS="........", FRONTEND=" · ".join(t["name"] for t in groups["frontend"]), ROW3_LABEL="backend & APIs", ROW3_DOTS="..", BACKEND=" · ".join(t["name"] for t in groups["backend"])),
+        "research-galton": research_theme(template("terminal", **terminal_common, DESCRIPTION="A Galton board simulates 28 fair left and right decisions across six peg rows. Balls collect in the corresponding bins beside research profile details.", SCANLINE="", ASCII=galton_board(), VISUAL_LABEL="EXPERIMENT.MAP", SYSTEM_LABEL="RESEARCH.INFO", TAGLINE="", TERMINAL_ROLE="AI Researcher", ROW1_LABEL="fields", ROW1_DOTS="...........", LANGUAGES="Machine Learning · Data Science", ROW2_LABEL="methods", ROW2_DOTS="..........", FRONTEND="Experiment design · Evaluation", ROW3_LABEL="practice", ROW3_DOTS=".........", BACKEND="Reproducibility · Error analysis")).replace("~ /profile", "~ /research"),
         "skills": template("skills", NAME=name, SKILLS_DESCRIPTION="Skill Icons for " + ", ".join(t["name"] for group in groups.values() for t in group) + ".", SKILLS_CONTENT=skill_icons(groups)),
     }
     panels["projects"] = render_projects(fetch(handle, projects["count"], os.environ["GITHUB_TOKEN"]), handle)
@@ -233,7 +247,7 @@ def main():
   <a href="{html.escape(links["website"], quote=True)}"><img src="{paths["research-link-website"]}" alt="Website" width="49.4%"></a>&nbsp;&nbsp;<a href="{html.escape(links["linkedin"], quote=True)}"><img src="{paths["research-link-linkedin"]}" alt="LinkedIn" width="49.4%"></a>
 </p>
 
-![AI research exploration illustrated as a Galton board]({paths["research-galton"]})
+![Galton board simulation of 28 trials beside AI research profile information]({paths["research-galton"]})
 
 ![AI research technologies and skills](assets/research-skills.svg)
 

@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="900" height="346" viewBox="0 0 900 346" role="img" aria-labelledby="title description">
   <title id="title">{{HANDLE}} terminal profile</title>
-  <desc id="description">ASCII art and a summary of {{NAME}}'s role and technologies.</desc>
+  <desc id="description">{{DESCRIPTION}}</desc>
   <defs>
     <linearGradient id="screen" x2="0" y2="1">
       <stop stop-color="#29221e"/>

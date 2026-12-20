@@ -1,0 +1,207 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="346" viewBox="0 0 900 346" role="img" aria-labelledby="title description">
+  <title id="title">Dexaroz terminal profile</title>
+  <desc id="description">A Galton board simulates 28 fair left and right decisions across six peg rows. Balls collect in the corresponding bins beside research profile details.</desc>
+  <defs>
+    <linearGradient id="screen" x2="0" y2="1">
+      <stop stop-color="#222C1F"/>
+      <stop offset="1" stop-color="#1B2419"/>
+    </linearGradient>
+    <linearGradient id="scan" x2="0" y2="1">
+      <stop stop-color="#A4DF2E" stop-opacity="0"/>
+      <stop offset=".42" stop-color="#A4DF2E" stop-opacity=".17"/>
+      <stop offset=".5" stop-color="#E2FF9B" stop-opacity=".48"/>
+      <stop offset=".58" stop-color="#A4DF2E" stop-opacity=".17"/>
+      <stop offset="1" stop-color="#A4DF2E" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <rect width="900" height="346" rx="18" fill="#192018"/>
+  <path d="M18 0h864a18 18 0 0 1 18 18v27H0V18A18 18 0 0 1 18 0Z" fill="#252D20"/>
+  <circle cx="22" cy="23" r="4" fill="#A4DF2E"/>
+  <circle cx="37" cy="23" r="4" fill="#A9CF70"/>
+  <circle cx="52" cy="23" r="4" fill="#D1E6AE"/>
+  <text x="450" y="27" text-anchor="middle" font-family="Consolas, monospace" font-size="12" fill="#BDD6A7">dexaroz@github ~ /research</text>
+  <rect x="18" y="62" width="390" height="264" rx="10" fill="url(#screen)" stroke="#425C30"/>
+  <rect x="420" y="62" width="462" height="264" rx="10" fill="url(#screen)" stroke="#425C30"/>
+
+  <text x="36" y="87" font-family="Consolas, monospace" font-size="12" letter-spacing="1" fill="#C5FF41">EXPERIMENT.MAP</text>
+  <style>@media (prefers-reduced-motion: reduce) { .moving-ball { display: none; } .settled-ball { opacity: .8 !important; } }</style>
+    <path d="M195 111V103H231V111" fill="none" stroke="#70A425"/>
+    <circle cx="213" cy="105" r="4" fill="#E7FFAD"/>
+    <circle cx="213" cy="125" r="3.5" fill="#8EC838" stroke="#C5FF41" stroke-opacity=".55"/>
+<circle cx="197" cy="149" r="3.5" fill="#8EC838" stroke="#C5FF41" stroke-opacity=".55"/>
+<circle cx="229" cy="149" r="3.5" fill="#8EC838" stroke="#C5FF41" stroke-opacity=".55"/>
+<circle cx="181" cy="173" r="3.5" fill="#8EC838" stroke="#C5FF41" stroke-opacity=".55"/>
+<circle cx="213" cy="173" r="3.5" fill="#8EC838" stroke="#C5FF41" stroke-opacity=".55"/>
+<circle cx="245" cy="173" r="3.5" fill="#8EC838" stroke="#C5FF41" stroke-opacity=".55"/>
+<circle cx="165" cy="197" r="3.5" fill="#8EC838" stroke="#C5FF41" stroke-opacity=".55"/>
+<circle cx="197" cy="197" r="3.5" fill="#8EC838" stroke="#C5FF41" stroke-opacity=".55"/>
+<circle cx="229" cy="197" r="3.5" fill="#8EC838" stroke="#C5FF41" stroke-opacity=".55"/>
+<circle cx="261" cy="197" r="3.5" fill="#8EC838" stroke="#C5FF41" stroke-opacity=".55"/>
+<circle cx="149" cy="221" r="3.5" fill="#8EC838" stroke="#C5FF41" stroke-opacity=".55"/>
+<circle cx="181" cy="221" r="3.5" fill="#8EC838" stroke="#C5FF41" stroke-opacity=".55"/>
+<circle cx="213" cy="221" r="3.5" fill="#8EC838" stroke="#C5FF41" stroke-opacity=".55"/>
+<circle cx="245" cy="221" r="3.5" fill="#8EC838" stroke="#C5FF41" stroke-opacity=".55"/>
+<circle cx="277" cy="221" r="3.5" fill="#8EC838" stroke="#C5FF41" stroke-opacity=".55"/>
+<circle cx="133" cy="245" r="3.5" fill="#8EC838" stroke="#C5FF41" stroke-opacity=".55"/>
+<circle cx="165" cy="245" r="3.5" fill="#8EC838" stroke="#C5FF41" stroke-opacity=".55"/>
+<circle cx="197" cy="245" r="3.5" fill="#8EC838" stroke="#C5FF41" stroke-opacity=".55"/>
+<circle cx="229" cy="245" r="3.5" fill="#8EC838" stroke="#C5FF41" stroke-opacity=".55"/>
+<circle cx="261" cy="245" r="3.5" fill="#8EC838" stroke="#C5FF41" stroke-opacity=".55"/>
+<circle cx="293" cy="245" r="3.5" fill="#8EC838" stroke="#C5FF41" stroke-opacity=".55"/>
+    <path d="M104 304H322M105 267V304M321 267V304" fill="none" stroke="#70A425"/>
+    <path d="M137 268V304M169 268V304M201 268V304M233 268V304M265 268V304M297 268V304" stroke="#425C30"/>
+    <circle cx="174.5" cy="299" r="3" fill="#C5FF41" opacity="0" class="settled-ball">
+      <animate attributeName="opacity" values="0;0;1;1" keyTimes="0;0.18235;0.18245;1" dur="17s" repeatCount="indefinite"/>
+    </circle> <circle cx="206.5" cy="299" r="3" fill="#C5FF41" opacity="0" class="settled-ball">
+      <animate attributeName="opacity" values="0;0;1;1" keyTimes="0;0.20706;0.20716;1" dur="17s" repeatCount="indefinite"/>
+    </circle> <circle cx="213" cy="299" r="3" fill="#C5FF41" opacity="0" class="settled-ball">
+      <animate attributeName="opacity" values="0;0;1;1" keyTimes="0;0.23176;0.23186;1" dur="17s" repeatCount="indefinite"/>
+    </circle> <circle cx="181" cy="299" r="3" fill="#C5FF41" opacity="0" class="settled-ball">
+      <animate attributeName="opacity" values="0;0;1;1" keyTimes="0;0.25647;0.25657;1" dur="17s" repeatCount="indefinite"/>
+    </circle> <circle cx="238.5" cy="299" r="3" fill="#C5FF41" opacity="0" class="settled-ball">
+      <animate attributeName="opacity" values="0;0;1;1" keyTimes="0;0.28118;0.28128;1" dur="17s" repeatCount="indefinite"/>
+    </circle> <circle cx="187.5" cy="299" r="3" fill="#C5FF41" opacity="0" class="settled-ball">
+      <animate attributeName="opacity" values="0;0;1;1" keyTimes="0;0.30588;0.30598;1" dur="17s" repeatCount="indefinite"/>
+    </circle> <circle cx="245" cy="299" r="3" fill="#C5FF41" opacity="0" class="settled-ball">
+      <animate attributeName="opacity" values="0;0;1;1" keyTimes="0;0.33059;0.33069;1" dur="17s" repeatCount="indefinite"/>
+    </circle> <circle cx="142.5" cy="299" r="3" fill="#C5FF41" opacity="0" class="settled-ball">
+      <animate attributeName="opacity" values="0;0;1;1" keyTimes="0;0.35529;0.35539;1" dur="17s" repeatCount="indefinite"/>
+    </circle> <circle cx="174.5" cy="292.5" r="3" fill="#C5FF41" opacity="0" class="settled-ball">
+      <animate attributeName="opacity" values="0;0;1;1" keyTimes="0;0.38000;0.38010;1" dur="17s" repeatCount="indefinite"/>
+    </circle> <circle cx="181" cy="292.5" r="3" fill="#C5FF41" opacity="0" class="settled-ball">
+      <animate attributeName="opacity" values="0;0;1;1" keyTimes="0;0.40471;0.40481;1" dur="17s" repeatCount="indefinite"/>
+    </circle> <circle cx="219.5" cy="299" r="3" fill="#C5FF41" opacity="0" class="settled-ball">
+      <animate attributeName="opacity" values="0;0;1;1" keyTimes="0;0.42941;0.42951;1" dur="17s" repeatCount="indefinite"/>
+    </circle> <circle cx="206.5" cy="292.5" r="3" fill="#C5FF41" opacity="0" class="settled-ball">
+      <animate attributeName="opacity" values="0;0;1;1" keyTimes="0;0.45412;0.45422;1" dur="17s" repeatCount="indefinite"/>
+    </circle> <circle cx="270.5" cy="299" r="3" fill="#C5FF41" opacity="0" class="settled-ball">
+      <animate attributeName="opacity" values="0;0;1;1" keyTimes="0;0.47882;0.47892;1" dur="17s" repeatCount="indefinite"/>
+    </circle> <circle cx="213" cy="292.5" r="3" fill="#C5FF41" opacity="0" class="settled-ball">
+      <animate attributeName="opacity" values="0;0;1;1" keyTimes="0;0.50353;0.50363;1" dur="17s" repeatCount="indefinite"/>
+    </circle> <circle cx="219.5" cy="292.5" r="3" fill="#C5FF41" opacity="0" class="settled-ball">
+      <animate attributeName="opacity" values="0;0;1;1" keyTimes="0;0.52824;0.52834;1" dur="17s" repeatCount="indefinite"/>
+    </circle> <circle cx="149" cy="299" r="3" fill="#C5FF41" opacity="0" class="settled-ball">
+      <animate attributeName="opacity" values="0;0;1;1" keyTimes="0;0.55294;0.55304;1" dur="17s" repeatCount="indefinite"/>
+    </circle> <circle cx="187.5" cy="292.5" r="3" fill="#C5FF41" opacity="0" class="settled-ball">
+      <animate attributeName="opacity" values="0;0;1;1" keyTimes="0;0.57765;0.57775;1" dur="17s" repeatCount="indefinite"/>
+    </circle> <circle cx="251.5" cy="299" r="3" fill="#C5FF41" opacity="0" class="settled-ball">
+      <animate attributeName="opacity" values="0;0;1;1" keyTimes="0;0.60235;0.60245;1" dur="17s" repeatCount="indefinite"/>
+    </circle> <circle cx="238.5" cy="292.5" r="3" fill="#C5FF41" opacity="0" class="settled-ball">
+      <animate attributeName="opacity" values="0;0;1;1" keyTimes="0;0.62706;0.62716;1" dur="17s" repeatCount="indefinite"/>
+    </circle> <circle cx="155.5" cy="299" r="3" fill="#C5FF41" opacity="0" class="settled-ball">
+      <animate attributeName="opacity" values="0;0;1;1" keyTimes="0;0.65176;0.65186;1" dur="17s" repeatCount="indefinite"/>
+    </circle> <circle cx="277" cy="299" r="3" fill="#C5FF41" opacity="0" class="settled-ball">
+      <animate attributeName="opacity" values="0;0;1;1" keyTimes="0;0.67647;0.67657;1" dur="17s" repeatCount="indefinite"/>
+    </circle> <circle cx="245" cy="292.5" r="3" fill="#C5FF41" opacity="0" class="settled-ball">
+      <animate attributeName="opacity" values="0;0;1;1" keyTimes="0;0.70118;0.70128;1" dur="17s" repeatCount="indefinite"/>
+    </circle> <circle cx="174.5" cy="286" r="3" fill="#C5FF41" opacity="0" class="settled-ball">
+      <animate attributeName="opacity" values="0;0;1;1" keyTimes="0;0.72588;0.72598;1" dur="17s" repeatCount="indefinite"/>
+    </circle> <circle cx="206.5" cy="286" r="3" fill="#C5FF41" opacity="0" class="settled-ball">
+      <animate attributeName="opacity" values="0;0;1;1" keyTimes="0;0.75059;0.75069;1" dur="17s" repeatCount="indefinite"/>
+    </circle> <circle cx="213" cy="286" r="3" fill="#C5FF41" opacity="0" class="settled-ball">
+      <animate attributeName="opacity" values="0;0;1;1" keyTimes="0;0.77529;0.77539;1" dur="17s" repeatCount="indefinite"/>
+    </circle> <circle cx="219.5" cy="286" r="3" fill="#C5FF41" opacity="0" class="settled-ball">
+      <animate attributeName="opacity" values="0;0;1;1" keyTimes="0;0.80000;0.80010;1" dur="17s" repeatCount="indefinite"/>
+    </circle> <circle cx="206.5" cy="279.5" r="3" fill="#C5FF41" opacity="0" class="settled-ball">
+      <animate attributeName="opacity" values="0;0;1;1" keyTimes="0;0.82471;0.82481;1" dur="17s" repeatCount="indefinite"/>
+    </circle> <circle cx="251.5" cy="292.5" r="3" fill="#C5FF41" opacity="0" class="settled-ball">
+      <animate attributeName="opacity" values="0;0;1;1" keyTimes="0;0.84941;0.84951;1" dur="17s" repeatCount="indefinite"/>
+    </circle>
+    <circle r="3.8" fill="#E7FFAD" class="moving-ball" visibility="hidden">
+      <animateMotion path="M 213 105 L 213 117 Q 224 129 229 141 Q 218 153 213 165 Q 202 177 197 189 Q 208 201 213 213 Q 202 225 197 237 Q 184 263 181 297" dur="17s" begin="0.00s" keyPoints="0;1;1" keyTimes="0;0.18235;1" calcMode="linear" repeatCount="indefinite"/>
+      <animate attributeName="visibility" values="visible;visible;hidden;hidden" keyTimes="0;0.18235;0.18245;1" calcMode="discrete" dur="17s" begin="0.00s" repeatCount="indefinite"/>
+    </circle> <circle r="3.8" fill="#E7FFAD" class="moving-ball" visibility="hidden">
+      <animateMotion path="M 213 105 L 213 117 Q 202 129 197 141 Q 186 153 181 165 Q 192 177 197 189 Q 186 201 181 213 Q 192 225 197 237 Q 210 263 213 297" dur="17s" begin="0.42s" keyPoints="0;1;1" keyTimes="0;0.18235;1" calcMode="linear" repeatCount="indefinite"/>
+      <animate attributeName="visibility" values="visible;visible;hidden;hidden" keyTimes="0;0.18235;0.18245;1" calcMode="discrete" dur="17s" begin="0.42s" repeatCount="indefinite"/>
+    </circle> <circle r="3.8" fill="#E7FFAD" class="moving-ball" visibility="hidden">
+      <animateMotion path="M 213 105 L 213 117 Q 224 129 229 141 Q 240 153 245 165 Q 234 177 229 189 Q 240 201 245 213 Q 234 225 229 237 Q 216 263 213 297" dur="17s" begin="0.84s" keyPoints="0;1;1" keyTimes="0;0.18235;1" calcMode="linear" repeatCount="indefinite"/>
+      <animate attributeName="visibility" values="visible;visible;hidden;hidden" keyTimes="0;0.18235;0.18245;1" calcMode="discrete" dur="17s" begin="0.84s" repeatCount="indefinite"/>
+    </circle> <circle r="3.8" fill="#E7FFAD" class="moving-ball" visibility="hidden">
+      <animateMotion path="M 213 105 L 213 117 Q 202 129 197 141 Q 186 153 181 165 Q 170 177 165 189 Q 154 201 149 213 Q 160 225 165 237 Q 178 263 181 297" dur="17s" begin="1.26s" keyPoints="0;1;1" keyTimes="0;0.18235;1" calcMode="linear" repeatCount="indefinite"/>
+      <animate attributeName="visibility" values="visible;visible;hidden;hidden" keyTimes="0;0.18235;0.18245;1" calcMode="discrete" dur="17s" begin="1.26s" repeatCount="indefinite"/>
+    </circle> <circle r="3.8" fill="#E7FFAD" class="moving-ball" visibility="hidden">
+      <animateMotion path="M 213 105 L 213 117 Q 202 129 197 141 Q 208 153 213 165 Q 202 177 197 189 Q 208 201 213 213 Q 224 225 229 237 Q 242 263 245 297" dur="17s" begin="1.68s" keyPoints="0;1;1" keyTimes="0;0.18235;1" calcMode="linear" repeatCount="indefinite"/>
+      <animate attributeName="visibility" values="visible;visible;hidden;hidden" keyTimes="0;0.18235;0.18245;1" calcMode="discrete" dur="17s" begin="1.68s" repeatCount="indefinite"/>
+    </circle> <circle r="3.8" fill="#E7FFAD" class="moving-ball" visibility="hidden">
+      <animateMotion path="M 213 105 L 213 117 Q 224 129 229 141 Q 218 153 213 165 Q 202 177 197 189 Q 186 201 181 213 Q 192 225 197 237 Q 184 263 181 297" dur="17s" begin="2.10s" keyPoints="0;1;1" keyTimes="0;0.18235;1" calcMode="linear" repeatCount="indefinite"/>
+      <animate attributeName="visibility" values="visible;visible;hidden;hidden" keyTimes="0;0.18235;0.18245;1" calcMode="discrete" dur="17s" begin="2.10s" repeatCount="indefinite"/>
+    </circle> <circle r="3.8" fill="#E7FFAD" class="moving-ball" visibility="hidden">
+      <animateMotion path="M 213 105 L 213 117 Q 224 129 229 141 Q 240 153 245 165 Q 234 177 229 189 Q 240 201 245 213 Q 256 225 261 237 Q 248 263 245 297" dur="17s" begin="2.52s" keyPoints="0;1;1" keyTimes="0;0.18235;1" calcMode="linear" repeatCount="indefinite"/>
+      <animate attributeName="visibility" values="visible;visible;hidden;hidden" keyTimes="0;0.18235;0.18245;1" calcMode="discrete" dur="17s" begin="2.52s" repeatCount="indefinite"/>
+    </circle> <circle r="3.8" fill="#E7FFAD" class="moving-ball" visibility="hidden">
+      <animateMotion path="M 213 105 L 213 117 Q 224 129 229 141 Q 218 153 213 165 Q 202 177 197 189 Q 186 201 181 213 Q 170 225 165 237 Q 152 263 149 297" dur="17s" begin="2.94s" keyPoints="0;1;1" keyTimes="0;0.18235;1" calcMode="linear" repeatCount="indefinite"/>
+      <animate attributeName="visibility" values="visible;visible;hidden;hidden" keyTimes="0;0.18235;0.18245;1" calcMode="discrete" dur="17s" begin="2.94s" repeatCount="indefinite"/>
+    </circle> <circle r="3.8" fill="#E7FFAD" class="moving-ball" visibility="hidden">
+      <animateMotion path="M 213 105 L 213 117 Q 224 129 229 141 Q 240 153 245 165 Q 234 177 229 189 Q 218 201 213 213 Q 202 225 197 237 Q 184 263 181 297" dur="17s" begin="3.36s" keyPoints="0;1;1" keyTimes="0;0.18235;1" calcMode="linear" repeatCount="indefinite"/>
+      <animate attributeName="visibility" values="visible;visible;hidden;hidden" keyTimes="0;0.18235;0.18245;1" calcMode="discrete" dur="17s" begin="3.36s" repeatCount="indefinite"/>
+    </circle> <circle r="3.8" fill="#E7FFAD" class="moving-ball" visibility="hidden">
+      <animateMotion path="M 213 105 L 213 117 Q 202 129 197 141 Q 186 153 181 165 Q 192 177 197 189 Q 186 201 181 213 Q 192 225 197 237 Q 184 263 181 297" dur="17s" begin="3.78s" keyPoints="0;1;1" keyTimes="0;0.18235;1" calcMode="linear" repeatCount="indefinite"/>
+      <animate attributeName="visibility" values="visible;visible;hidden;hidden" keyTimes="0;0.18235;0.18245;1" calcMode="discrete" dur="17s" begin="3.78s" repeatCount="indefinite"/>
+    </circle> <circle r="3.8" fill="#E7FFAD" class="moving-ball" visibility="hidden">
+      <animateMotion path="M 213 105 L 213 117 Q 224 129 229 141 Q 218 153 213 165 Q 224 177 229 189 Q 218 201 213 213 Q 224 225 229 237 Q 216 263 213 297" dur="17s" begin="4.20s" keyPoints="0;1;1" keyTimes="0;0.18235;1" calcMode="linear" repeatCount="indefinite"/>
+      <animate attributeName="visibility" values="visible;visible;hidden;hidden" keyTimes="0;0.18235;0.18245;1" calcMode="discrete" dur="17s" begin="4.20s" repeatCount="indefinite"/>
+    </circle> <circle r="3.8" fill="#E7FFAD" class="moving-ball" visibility="hidden">
+      <animateMotion path="M 213 105 L 213 117 Q 224 129 229 141 Q 240 153 245 165 Q 234 177 229 189 Q 218 201 213 213 Q 224 225 229 237 Q 216 263 213 297" dur="17s" begin="4.62s" keyPoints="0;1;1" keyTimes="0;0.18235;1" calcMode="linear" repeatCount="indefinite"/>
+      <animate attributeName="visibility" values="visible;visible;hidden;hidden" keyTimes="0;0.18235;0.18245;1" calcMode="discrete" dur="17s" begin="4.62s" repeatCount="indefinite"/>
+    </circle> <circle r="3.8" fill="#E7FFAD" class="moving-ball" visibility="hidden">
+      <animateMotion path="M 213 105 L 213 117 Q 224 129 229 141 Q 240 153 245 165 Q 256 177 261 189 Q 272 201 277 213 Q 288 225 293 237 Q 280 263 277 297" dur="17s" begin="5.04s" keyPoints="0;1;1" keyTimes="0;0.18235;1" calcMode="linear" repeatCount="indefinite"/>
+      <animate attributeName="visibility" values="visible;visible;hidden;hidden" keyTimes="0;0.18235;0.18245;1" calcMode="discrete" dur="17s" begin="5.04s" repeatCount="indefinite"/>
+    </circle> <circle r="3.8" fill="#E7FFAD" class="moving-ball" visibility="hidden">
+      <animateMotion path="M 213 105 L 213 117 Q 224 129 229 141 Q 218 153 213 165 Q 224 177 229 189 Q 218 201 213 213 Q 202 225 197 237 Q 210 263 213 297" dur="17s" begin="5.46s" keyPoints="0;1;1" keyTimes="0;0.18235;1" calcMode="linear" repeatCount="indefinite"/>
+      <animate attributeName="visibility" values="visible;visible;hidden;hidden" keyTimes="0;0.18235;0.18245;1" calcMode="discrete" dur="17s" begin="5.46s" repeatCount="indefinite"/>
+    </circle> <circle r="3.8" fill="#E7FFAD" class="moving-ball" visibility="hidden">
+      <animateMotion path="M 213 105 L 213 117 Q 202 129 197 141 Q 208 153 213 165 Q 202 177 197 189 Q 208 201 213 213 Q 202 225 197 237 Q 210 263 213 297" dur="17s" begin="5.88s" keyPoints="0;1;1" keyTimes="0;0.18235;1" calcMode="linear" repeatCount="indefinite"/>
+      <animate attributeName="visibility" values="visible;visible;hidden;hidden" keyTimes="0;0.18235;0.18245;1" calcMode="discrete" dur="17s" begin="5.88s" repeatCount="indefinite"/>
+    </circle> <circle r="3.8" fill="#E7FFAD" class="moving-ball" visibility="hidden">
+      <animateMotion path="M 213 105 L 213 117 Q 202 129 197 141 Q 208 153 213 165 Q 202 177 197 189 Q 186 201 181 213 Q 170 225 165 237 Q 152 263 149 297" dur="17s" begin="6.30s" keyPoints="0;1;1" keyTimes="0;0.18235;1" calcMode="linear" repeatCount="indefinite"/>
+      <animate attributeName="visibility" values="visible;visible;hidden;hidden" keyTimes="0;0.18235;0.18245;1" calcMode="discrete" dur="17s" begin="6.30s" repeatCount="indefinite"/>
+    </circle> <circle r="3.8" fill="#E7FFAD" class="moving-ball" visibility="hidden">
+      <animateMotion path="M 213 105 L 213 117 Q 224 129 229 141 Q 240 153 245 165 Q 234 177 229 189 Q 218 201 213 213 Q 202 225 197 237 Q 184 263 181 297" dur="17s" begin="6.72s" keyPoints="0;1;1" keyTimes="0;0.18235;1" calcMode="linear" repeatCount="indefinite"/>
+      <animate attributeName="visibility" values="visible;visible;hidden;hidden" keyTimes="0;0.18235;0.18245;1" calcMode="discrete" dur="17s" begin="6.72s" repeatCount="indefinite"/>
+    </circle> <circle r="3.8" fill="#E7FFAD" class="moving-ball" visibility="hidden">
+      <animateMotion path="M 213 105 L 213 117 Q 202 129 197 141 Q 208 153 213 165 Q 202 177 197 189 Q 208 201 213 213 Q 224 225 229 237 Q 242 263 245 297" dur="17s" begin="7.14s" keyPoints="0;1;1" keyTimes="0;0.18235;1" calcMode="linear" repeatCount="indefinite"/>
+      <animate attributeName="visibility" values="visible;visible;hidden;hidden" keyTimes="0;0.18235;0.18245;1" calcMode="discrete" dur="17s" begin="7.14s" repeatCount="indefinite"/>
+    </circle> <circle r="3.8" fill="#E7FFAD" class="moving-ball" visibility="hidden">
+      <animateMotion path="M 213 105 L 213 117 Q 224 129 229 141 Q 218 153 213 165 Q 224 177 229 189 Q 240 201 245 213 Q 234 225 229 237 Q 242 263 245 297" dur="17s" begin="7.56s" keyPoints="0;1;1" keyTimes="0;0.18235;1" calcMode="linear" repeatCount="indefinite"/>
+      <animate attributeName="visibility" values="visible;visible;hidden;hidden" keyTimes="0;0.18235;0.18245;1" calcMode="discrete" dur="17s" begin="7.56s" repeatCount="indefinite"/>
+    </circle> <circle r="3.8" fill="#E7FFAD" class="moving-ball" visibility="hidden">
+      <animateMotion path="M 213 105 L 213 117 Q 224 129 229 141 Q 218 153 213 165 Q 202 177 197 189 Q 186 201 181 213 Q 170 225 165 237 Q 152 263 149 297" dur="17s" begin="7.98s" keyPoints="0;1;1" keyTimes="0;0.18235;1" calcMode="linear" repeatCount="indefinite"/>
+      <animate attributeName="visibility" values="visible;visible;hidden;hidden" keyTimes="0;0.18235;0.18245;1" calcMode="discrete" dur="17s" begin="7.98s" repeatCount="indefinite"/>
+    </circle> <circle r="3.8" fill="#E7FFAD" class="moving-ball" visibility="hidden">
+      <animateMotion path="M 213 105 L 213 117 Q 224 129 229 141 Q 240 153 245 165 Q 256 177 261 189 Q 272 201 277 213 Q 288 225 293 237 Q 280 263 277 297" dur="17s" begin="8.40s" keyPoints="0;1;1" keyTimes="0;0.18235;1" calcMode="linear" repeatCount="indefinite"/>
+      <animate attributeName="visibility" values="visible;visible;hidden;hidden" keyTimes="0;0.18235;0.18245;1" calcMode="discrete" dur="17s" begin="8.40s" repeatCount="indefinite"/>
+    </circle> <circle r="3.8" fill="#E7FFAD" class="moving-ball" visibility="hidden">
+      <animateMotion path="M 213 105 L 213 117 Q 224 129 229 141 Q 218 153 213 165 Q 224 177 229 189 Q 240 201 245 213 Q 256 225 261 237 Q 248 263 245 297" dur="17s" begin="8.82s" keyPoints="0;1;1" keyTimes="0;0.18235;1" calcMode="linear" repeatCount="indefinite"/>
+      <animate attributeName="visibility" values="visible;visible;hidden;hidden" keyTimes="0;0.18235;0.18245;1" calcMode="discrete" dur="17s" begin="8.82s" repeatCount="indefinite"/>
+    </circle> <circle r="3.8" fill="#E7FFAD" class="moving-ball" visibility="hidden">
+      <animateMotion path="M 213 105 L 213 117 Q 202 129 197 141 Q 208 153 213 165 Q 202 177 197 189 Q 208 201 213 213 Q 202 225 197 237 Q 184 263 181 297" dur="17s" begin="9.24s" keyPoints="0;1;1" keyTimes="0;0.18235;1" calcMode="linear" repeatCount="indefinite"/>
+      <animate attributeName="visibility" values="visible;visible;hidden;hidden" keyTimes="0;0.18235;0.18245;1" calcMode="discrete" dur="17s" begin="9.24s" repeatCount="indefinite"/>
+    </circle> <circle r="3.8" fill="#E7FFAD" class="moving-ball" visibility="hidden">
+      <animateMotion path="M 213 105 L 213 117 Q 202 129 197 141 Q 186 153 181 165 Q 170 177 165 189 Q 176 201 181 213 Q 192 225 197 237 Q 210 263 213 297" dur="17s" begin="9.66s" keyPoints="0;1;1" keyTimes="0;0.18235;1" calcMode="linear" repeatCount="indefinite"/>
+      <animate attributeName="visibility" values="visible;visible;hidden;hidden" keyTimes="0;0.18235;0.18245;1" calcMode="discrete" dur="17s" begin="9.66s" repeatCount="indefinite"/>
+    </circle> <circle r="3.8" fill="#E7FFAD" class="moving-ball" visibility="hidden">
+      <animateMotion path="M 213 105 L 213 117 Q 224 129 229 141 Q 240 153 245 165 Q 234 177 229 189 Q 218 201 213 213 Q 224 225 229 237 Q 216 263 213 297" dur="17s" begin="10.08s" keyPoints="0;1;1" keyTimes="0;0.18235;1" calcMode="linear" repeatCount="indefinite"/>
+      <animate attributeName="visibility" values="visible;visible;hidden;hidden" keyTimes="0;0.18235;0.18245;1" calcMode="discrete" dur="17s" begin="10.08s" repeatCount="indefinite"/>
+    </circle> <circle r="3.8" fill="#E7FFAD" class="moving-ball" visibility="hidden">
+      <animateMotion path="M 213 105 L 213 117 Q 202 129 197 141 Q 208 153 213 165 Q 224 177 229 189 Q 240 201 245 213 Q 234 225 229 237 Q 216 263 213 297" dur="17s" begin="10.50s" keyPoints="0;1;1" keyTimes="0;0.18235;1" calcMode="linear" repeatCount="indefinite"/>
+      <animate attributeName="visibility" values="visible;visible;hidden;hidden" keyTimes="0;0.18235;0.18245;1" calcMode="discrete" dur="17s" begin="10.50s" repeatCount="indefinite"/>
+    </circle> <circle r="3.8" fill="#E7FFAD" class="moving-ball" visibility="hidden">
+      <animateMotion path="M 213 105 L 213 117 Q 202 129 197 141 Q 186 153 181 165 Q 170 177 165 189 Q 176 201 181 213 Q 192 225 197 237 Q 210 263 213 297" dur="17s" begin="10.92s" keyPoints="0;1;1" keyTimes="0;0.18235;1" calcMode="linear" repeatCount="indefinite"/>
+      <animate attributeName="visibility" values="visible;visible;hidden;hidden" keyTimes="0;0.18235;0.18245;1" calcMode="discrete" dur="17s" begin="10.92s" repeatCount="indefinite"/>
+    </circle> <circle r="3.8" fill="#E7FFAD" class="moving-ball" visibility="hidden">
+      <animateMotion path="M 213 105 L 213 117 Q 202 129 197 141 Q 208 153 213 165 Q 224 177 229 189 Q 218 201 213 213 Q 224 225 229 237 Q 242 263 245 297" dur="17s" begin="11.34s" keyPoints="0;1;1" keyTimes="0;0.18235;1" calcMode="linear" repeatCount="indefinite"/>
+      <animate attributeName="visibility" values="visible;visible;hidden;hidden" keyTimes="0;0.18235;0.18245;1" calcMode="discrete" dur="17s" begin="11.34s" repeatCount="indefinite"/>
+    </circle>
+    <text x="213" y="319" text-anchor="middle" font-family="Consolas, monospace" font-size="10" letter-spacing="1" fill="#BDD6A7">28 TRIALS · P(L)=P(R)=0.5</text>
+  <text x="36" y="289" font-family="Consolas, monospace" font-size="13" fill="#C5FF41"></text>
+  <text x="440" y="87" font-family="Consolas, monospace" font-size="12" letter-spacing="1" fill="#C5FF41">RESEARCH.INFO</text>
+  <g font-family="Consolas, monospace" font-size="14">
+    <text x="440" y="129" fill="#BDD6A7">name<tspan fill="#A5BE91">............</tspan></text><text x="580" y="129" fill="#F6FFE9">Eduardo Marrero González</text>
+    <text x="440" y="165" fill="#BDD6A7">handle<tspan fill="#A5BE91">..........</tspan></text><text x="580" y="165" fill="#F6FFE9">@Dexaroz</text>
+    <text x="440" y="201" fill="#BDD6A7">role<tspan fill="#A5BE91">............</tspan></text><text x="580" y="201" fill="#F6FFE9">AI Researcher</text>
+    <text x="440" y="237" fill="#BDD6A7">fields<tspan fill="#A5BE91">...........</tspan></text><text x="580" y="237" fill="#F6FFE9">Machine Learning · Data Science</text>
+    <text x="440" y="273" fill="#BDD6A7">methods<tspan fill="#A5BE91">..........</tspan></text><text x="580" y="273" fill="#F6FFE9">Experiment design · Evaluation</text>
+    <text x="440" y="309" fill="#BDD6A7">practice<tspan fill="#A5BE91">.........</tspan></text><text x="580" y="309" fill="#F6FFE9">Reproducibility · Error analysis</text>
+  </g>
+  <rect x=".5" y=".5" width="899" height="345" rx="17.5" fill="none" stroke="#506C35"/>
+</svg>
