@@ -169,9 +169,7 @@ def main():
         paths[kind] = path.relative_to(ROOT).as_posix()
     links = config["links"]
     handle = config["profile"]["handle"]
-    readme = f'''<p align="right"><a href="https://github.com/{handle}/{handle}/blob/main/research.md"><img src="assets/switch-software.svg" alt="Switch from Software Engineering to AI Research" width="218"></a></p>
-
-![{config["profile"]["name"]} — {handle}]({paths["header"]})
+    software = f'''![{config["profile"]["name"]} — {handle}]({paths["header"]})
 
 <p align="center">
   <a href="{html.escape(links["website"], quote=True)}"><img src="{paths["link-website"]}" alt="Website: {valid_url(links["website"])}" width="49.4%"></a>&nbsp;&nbsp;<a href="{html.escape(links["linkedin"], quote=True)}"><img src="{paths["link-linkedin"]}" alt="LinkedIn: {valid_url(links["linkedin"])}" width="49.4%"></a>
@@ -187,10 +185,7 @@ def main():
 
 ![Open source projects: OpenResearch, OpenCode and Excalidraw]({paths["open-source"]})
 '''
-    (ROOT / "README.md").write_text(readme, encoding="utf-8")
-    research = f'''<p align="right"><a href="https://github.com/{handle}"><img src="assets/switch-research.svg" alt="Switch from AI Research to Software Engineering" width="218"></a></p>
-
-![{config["profile"]["name"]} — AI Research]({paths["research-header"]})
+    research = f'''![{config["profile"]["name"]} — AI Research]({paths["research-header"]})
 
 <p align="center">
   <a href="{html.escape(links["website"], quote=True)}"><img src="{paths["research-link-website"]}" alt="Website" width="49.4%"></a>&nbsp;&nbsp;<a href="{html.escape(links["linkedin"], quote=True)}"><img src="{paths["research-link-linkedin"]}" alt="LinkedIn" width="49.4%"></a>
@@ -206,6 +201,19 @@ def main():
 
 ![Open source projects: OpenResearch, OpenCode and Excalidraw]({paths["research-open-source"]})
 '''
+    readme = f'''<details name="profile-view">
+<summary align="right">AI RESEARCH</summary>
+
+{research}
+</details>
+
+<details name="profile-view" open>
+<summary align="right">SOFTWARE ENGINEERING</summary>
+
+{software}
+</details>
+'''
+    (ROOT / "README.md").write_text(readme, encoding="utf-8")
     (ROOT / "research.md").write_text(research, encoding="utf-8")
     for kind in KINDS:
         for old in ASSETS.glob(f"{kind}-????????????.svg"):

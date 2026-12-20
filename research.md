@@ -1,5 +1,3 @@
-<p align="right"><a href="https://github.com/Dexaroz"><img src="assets/switch-research.svg" alt="Switch from AI Research to Software Engineering" width="218"></a></p>
-
 ![Eduardo Marrero González — AI Research](assets/research-header-878535c92a89.svg)
 
 <p align="center">
@@ -12,6 +10,6 @@
 
 ![Publications](assets/publications.svg)
 
-[![Contribution activity over the last twelve months](assets/research-contributions-87fbcb2199db.svg)](https://github.com/Dexaroz?tab=overview)
+[![Contribution activity over the last twelve months](assets/research-contributions-b67f9508084d.svg)](https://github.com/Dexaroz?tab=overview)
 
 ![Open source projects: OpenResearch, OpenCode and Excalidraw](assets/research-open-source-bbf4b39a235e.svg)
