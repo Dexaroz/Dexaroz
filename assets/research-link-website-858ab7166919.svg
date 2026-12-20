@@ -6,9 +6,9 @@
     @media (prefers-reduced-motion: reduce) { .panel-fade { animation: none; } }
   </style>
   <g class="panel-fade">
-  <rect x=".5" y=".5" width="439" height="81" rx="15" fill="#241e1a" stroke="#705342"/>
+  <rect x=".5" y=".5" width="439" height="81" rx="15" fill="#222C1F" stroke="#506C35"/>
   <rect x="16" y="16" width="50" height="50" rx="12" fill="#A4DF2E"/>
-  <g fill="none" stroke="#251a15" stroke-width="2" stroke-linecap="round">
+  <g fill="none" stroke="#192018" stroke-width="2" stroke-linecap="round">
     <circle cx="41" cy="41" r="15"/>
     <path d="M26 41h30M41 26c-8 8-8 22 0 30m0-30c8 8 8 22 0 30"/>
   </g>
