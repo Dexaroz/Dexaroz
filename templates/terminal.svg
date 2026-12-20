@@ -22,7 +22,7 @@
   <text x="450" y="27" text-anchor="middle" font-family="Consolas, monospace" font-size="12" fill="#d4b5a1">{{HANDLE_LOWER}}@github ~ /profile</text>
   <rect x="18" y="62" width="390" height="264" rx="10" fill="url(#screen)" stroke="#674d3f"/>
   <rect x="420" y="62" width="462" height="264" rx="10" fill="url(#screen)" stroke="#674d3f"/>
-  {{SCANLINE}}
+{{SCANLINE}}
   <text x="36" y="87" font-family="Consolas, monospace" font-size="12" letter-spacing="1" fill="#ff9063">{{VISUAL_LABEL}}</text>
   {{ASCII}}
   <text x="36" y="289" font-family="Consolas, monospace" font-size="13" fill="#ff9063">{{TAGLINE}}</text>

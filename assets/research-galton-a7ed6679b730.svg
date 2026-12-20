@@ -22,7 +22,7 @@
   <text x="450" y="27" text-anchor="middle" font-family="Consolas, monospace" font-size="12" fill="#BDD6A7">dexaroz@github ~ /research</text>
   <rect x="18" y="62" width="390" height="264" rx="10" fill="url(#screen)" stroke="#425C30"/>
   <rect x="420" y="62" width="462" height="264" rx="10" fill="url(#screen)" stroke="#425C30"/>
-  
+
   <text x="36" y="87" font-family="Consolas, monospace" font-size="12" letter-spacing="1" fill="#C5FF41">EXPERIMENT.MAP</text>
   <style>@media (prefers-reduced-motion: reduce) { .moving-ball { display: none; } }</style>
     <path d="M195 111V103H231V111" fill="none" stroke="#70A425"/>

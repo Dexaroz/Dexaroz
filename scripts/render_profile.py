@@ -180,7 +180,7 @@ def build(config, avatar):
     mime = "image/png" if avatar.suffix.lower() == ".png" else "image/jpeg"
     avatar_data = f"data:{mime};base64,{base64.b64encode(avatar.read_bytes()).decode()}"
     terminal_common = dict(NAME=name, HANDLE=handle, HANDLE_LOWER=handle.lower())
-    scanline = '''<rect x="18" y="66" width="864" height="28" fill="url(#scan)">
+    scanline = '''  <rect x="18" y="66" width="864" height="28" fill="url(#scan)">
     <animate attributeName="y" values="66;291;66" dur="3s" repeatCount="indefinite"/>
   </rect>'''
     panels = {
