@@ -10,6 +10,6 @@
 
 ![Publications](assets/publications.svg)
 
-[![Contribution activity over the last twelve months](assets/research-contributions-e8491eb81de9.svg)](https://github.com/Dexaroz?tab=overview)
+[![Contribution activity over the last twelve months](assets/research-contributions-2269158704a7.svg)](https://github.com/Dexaroz?tab=overview)
 
 ![Open source projects: OpenResearch, OpenCode and Excalidraw](assets/research-open-source-bbf4b39a235e.svg)
