@@ -8,8 +8,8 @@
 
 ![Technology icons grouped by languages, frontend, and backend APIs](assets/skills-56e001fdcbb7.svg)
 
-[![Pinned projects, generated from the public GitHub profile](assets/projects-253fe70d4ffa.svg)](https://github.com/Dexaroz)
+[![Pinned projects, generated from the public GitHub profile](assets/projects-63fb6ad26369.svg)](https://github.com/Dexaroz)
 
-[![Contribution activity over the last twelve months](assets/contributions-ce4c2f1ef3d8.svg)](https://github.com/Dexaroz?tab=overview)
+[![Contribution activity over the last twelve months](assets/contributions-f8e9b1acfb38.svg)](https://github.com/Dexaroz?tab=overview)
 
 ![Open source projects: OpenResearch, OpenCode and Excalidraw](assets/open-source-8f54f311a91f.svg)
